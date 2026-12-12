@@ -115,11 +115,6 @@ function LibraryApp() {
     if (filteredTracks.length) player.startQueue(filteredTracks);
   }, [filteredTracks, player.startQueue]);
 
-  function playAll() {
-    player.setMode('sequence');
-    startFiltered();
-  }
-
   const closeQueue = useCallback(() => setQueueOpen(false), []);
   const retryLibrary = useCallback(() => setReloadKey((value) => value + 1), []);
 
@@ -179,11 +174,6 @@ function LibraryApp() {
             <input type="search" placeholder="搜索歌曲、歌手、专辑" aria-label="搜索歌曲、歌手、专辑"
               value={query} onChange={event => setQuery(event.target.value)} />
           </label>
-          <div className="collection-actions">
-            <button className="primary" disabled={!filteredTracks.length} onClick={playAll}>
-              <Icon name="play" filled />播放全部
-            </button>
-          </div>
         </div>
 
         <div className="library-toolbar">
