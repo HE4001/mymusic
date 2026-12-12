@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AuthGate } from './components/AuthGate';
 import { Icon } from './components/Icon';
 import { PlayerBar } from './components/PlayerBar';
@@ -60,10 +60,10 @@ function FilterButtons({
 }
 
 export default function App() {
-  return <AuthGate><LibraryApp /></AuthGate>;
+  return <AuthGate>{logoutButton => <LibraryApp logoutButton={logoutButton} />}</AuthGate>;
 }
 
-function LibraryApp() {
+function LibraryApp({ logoutButton }: { logoutButton: ReactNode }) {
   const [library, setLibrary] = useState<Library | null>(null);
   const [libraryState, setLibraryState] = useState<LibraryState>('loading');
   const [loadError, setLoadError] = useState<LoadError | null>(null);
@@ -164,25 +164,28 @@ function LibraryApp() {
   return (
     <div className="app-shell">
       <main className="library-panel" id="main-content">
-        <div className="library-heading">
-          <div className="library-title">
-            <h1>我的音乐库</h1>
-            {libraryState === 'ready' && <span className="result-count" aria-live="polite">{filteredTracks.length} 首歌曲</span>}
-          </div>
-          <label className="search">
-            <Icon name="search" />
-            <input type="search" placeholder="搜索歌曲、歌手、专辑" aria-label="搜索歌曲、歌手、专辑"
-              value={query} onChange={event => setQuery(event.target.value)} />
-          </label>
-        </div>
-
-        <div className="library-toolbar">
+        <header className="library-toolbar">
           <FilterButtons value={filter} favoriteCount={favoriteIds.size} onChange={setFilter} />
-          {albums.length > 0 && <select className="album-filter" data-selected={!!album || undefined} aria-label="筛选专辑" value={album} onChange={event => setAlbum(event.target.value)}>
-            <option value="">全部专辑</option>
-            {albums.map(name => <option key={name} value={name}>{name}</option>)}
-          </select>}
-        </div>
+          <div className="search-group" role="search" aria-label="搜索音乐">
+            <label className="search">
+              <Icon name="search" />
+              <input type="search" placeholder="搜索歌曲、歌手、专辑" aria-label="搜索歌曲、歌手、专辑"
+                value={query} onChange={event => setQuery(event.target.value)} />
+            </label>
+            {albums.length > 0 && (
+              <div className="album-picker" data-selected={!!album || undefined}>
+                <Icon name="album" />
+                <select className="album-filter" aria-label="筛选专辑" title={album || '全部专辑'}
+                  value={album} onChange={event => setAlbum(event.target.value)}>
+                  <option value="">全部专辑</option>
+                  {albums.map(name => <option key={name} value={name}>{name}</option>)}
+                </select>
+                <Icon name="down" />
+              </div>
+            )}
+          </div>
+          {logoutButton}
+        </header>
 
         {libraryState === 'loading' ? (
           <div className="state-panel" role="status" aria-live="polite">

@@ -19,42 +19,21 @@ button:enabled:active { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, curre
 .primary, .secondary-action {
   padding: 0 24px; min-height: 48px; background: var(--primary-container); color: var(--on-primary-container);
 }
-.primary .icon, .filter-button .icon, .logout .icon { width: 18px; height: 18px }
+.primary .icon, .filter-button .icon { width: 18px; height: 18px }
 .secondary-action { background: var(--secondary-container); color: var(--on-secondary-container) }
 .icon-button, .favorite-button, .tool-button, .logout { min-width: 48px; min-height: 48px; flex: none; color: var(--on-surface-variant) }
 .favorite-button[aria-pressed=true], .tool-button[aria-pressed=true] { color: var(--primary) }
-.masthead, .library-panel, .session-error { width: var(--width); margin-inline: auto }
-.masthead, .brand, .library-toolbar, .library-filters, .library-heading,
-.search, .password-field, .queue-heading, .dialog-heading { display: flex; align-items: center }
-.masthead { justify-content: space-between; height: 72px }
-.brand { font: var(--title-large); gap: 12px }
-.brand img { width: 36px }
-.logout { padding: 0 12px }
+.library-panel, .session-error { width: var(--width); margin-inline: auto }
+.library-toolbar, .library-filters, .search-group, .search, .album-picker,
+.password-field, .queue-heading, .dialog-heading { display: flex; align-items: center }
+.logout { background: var(--container); color: var(--on-surface) }
+.logout .icon { width: 20px; height: 20px }
 .session-error, .player-error, #login-error, .is-error { color: var(--error) }
 .session-error button, .player-error button { min-height: 48px; padding: 0 12px; text-decoration: underline }
 
-/* Record sleeve */
-.record { position: relative; width: 100%; flex: none; isolation: isolate }
-.record img {
-  width: 70%; display: block; border-radius: 1%; position: relative;
-  box-shadow: 0 1px 2px #34160533, 4px 5px 10px #27160226, 0 22px 36px -14px #44210961;
-}
-.vinyl {
-  position: absolute; inset: 2% 0 2% auto; aspect-ratio: 1; border-radius: 50%;
-  box-shadow: inset 0 0 0 4px #161616, inset 0 0 0 6px #444, 2px 12px 22px -6px #22110459;
-  background:
-    radial-gradient(circle, #df5023 22%, #111 22.5% 27%, transparent 28% 41%, #1118 41% 42%, transparent 42% 55%, #1118 55% 56%, transparent 56%),
-    repeating-radial-gradient(circle, #0006 0 1px, transparent 1px 3px),
-    conic-gradient(from 25deg,#111,#525252 9%,#181818 16%,#222 27%,#575757 36%,#111 46%,#222 62%,#111);
-}
-
-.login-screen { min-height: 100svh; display: flex; flex-direction: column }
-.login-screen > p { margin: auto }
-.login-layout {
-  width: min(90%, 1040px); margin: auto; display: grid; align-items: center;
-  grid-template-columns: 50% 40%; justify-content: space-between; padding: 40px 0 112px;
-}
-.login-form { padding: 32px; border-radius: 36px; background: var(--container) }
+/* Sign-in */
+.login-screen { min-height: 100svh; display: grid; place-items: center; padding: 16px }
+.login-form { width: min(100%, 420px); min-width: 0; padding: 32px; border-radius: 36px; background: var(--container) }
 h1 { font: var(--headline-large) }
 h2 { font: var(--headline-small) }
 .login-form p { margin: 8px 0 32px; color: var(--on-surface-variant); font: var(--body-large) }
@@ -75,27 +54,41 @@ input::placeholder { color: var(--on-surface-variant) }
 
 /* Library */
 :root { scroll-padding-bottom: calc(128px + env(safe-area-inset-bottom)) }
-.app-shell { margin-top: 12px; padding-bottom: calc(128px + env(safe-area-inset-bottom)) }
-.library-heading { gap: 16px; padding-bottom: 20px }
-.library-title { flex: 1; white-space: nowrap }
-.search {
-  width: min(46%, 520px); gap: 16px; height: 56px; border-radius: 28px;
-  background: var(--container-high); color: var(--on-surface-variant); padding: 0 20px;
+.app-shell { margin-top: 24px; padding-bottom: calc(128px + env(safe-area-inset-bottom)) }
+.library-toolbar { gap: 16px; margin-bottom: 20px }
+.library-filters { gap: 4px; flex: none }
+.filter-button {
+  height: 48px; padding: 0 20px; color: var(--on-surface); background: var(--container-high);
+  transition: border-radius var(--spring), background-color 180ms;
 }
-.search:hover { background: var(--container-highest) }
-.search:focus-within { outline: 2px solid var(--primary); outline-offset: 2px }
-.library-toolbar { gap: 16px; margin-bottom: 16px }
-.filter-button { height: 40px; padding: 0 20px; color: var(--on-surface) }
 .filter-button:focus-visible { z-index: 1 }
-.album-filter[data-selected] {
-  color: var(--on-secondary-container); background-color: var(--secondary-container);
-}
+.filter-button:first-child { border-radius: 24px 8px 8px 24px }
+.filter-button:last-child { border-radius: 8px 24px 24px 8px }
+.filter-button[aria-pressed=true] { border-radius: 24px; color: var(--on-primary); background: var(--primary) }
 .filter-count { font: var(--body-small) }
-.result-count { color: var(--on-surface-variant); font: var(--body-small) }
-.album-filter {
-  margin-left: auto; max-width: 35%; padding-inline: 12px; height: 40px; border-radius: 8px;
-  font: var(--label-large); text-overflow: ellipsis; border: 1px solid var(--outline);
+.search-group {
+  margin-left: auto; width: min(58%, 624px); min-width: 0;
+  background: var(--container-high); border-radius: 24px; color: var(--on-surface-variant);
 }
+.search { min-width: 0; flex: 1; height: 48px; padding-inline: 16px; gap: 12px; cursor: text }
+.search .icon { width: 20px; height: 20px }
+.search-group:has(.search:focus-within), .album-picker:focus-within { outline: 2px solid var(--primary); outline-offset: 2px }
+.album-picker {
+  position: relative; width: 32%; min-width: 148px; color: var(--on-surface); border-radius: 24px;
+}
+.album-picker::before {
+  content: ""; width: 1px; height: 24px; position: absolute; background: var(--outline-variant);
+}
+.album-picker .icon { position: absolute; width: 18px; height: 18px; pointer-events: none }
+.album-picker .icon:first-child { left: 16px }
+.album-picker .icon:last-child { right: 16px }
+.album-filter {
+  appearance: none; padding: 0 40px 0 44px; width: 100%; height: 48px; border-radius: 0 24px 24px 0;
+  font: var(--label-large); text-overflow: ellipsis; outline: none;
+}
+.album-picker[data-selected] { background: var(--primary); color: var(--on-primary); border-radius: 24px }
+.album-picker[data-selected]::before { display: none }
+.album-picker[data-selected] .album-filter { border-radius: 24px }
 .album-filter option { background: var(--container); color: var(--on-surface) }
 .track-list { background: var(--container-low); padding: 0 8px 8px; border-radius: 24px }
 .track-list-header, .track-row {
@@ -158,7 +151,6 @@ strong { font: var(--body-large) }
 .transport-controls, .progress-control, .volume-control, .player-tools {
   display: flex; align-items: center; gap: 8px; min-width: 0;
 }
-.now-art { width: 56px; aspect-ratio: 1; border-radius: 12px; background: url(/cover.svg) center/cover; flex: none }
 .now-copy, .queue-track-copy { min-width: 0 }
 .now-copy span, .queue-track-copy span { font: var(--body-medium); color: var(--on-surface-variant) }
 .now-copy .is-error { color: var(--error) }
@@ -200,12 +192,7 @@ dialog::backdrop { background: #0006 }
 .equalizer i:nth-child(3) { height: 100%; animation-delay: -.2s }
 [data-playing] .equalizer i { animation-name: pulse; animation-duration: 600ms; animation-iteration-count: infinite; animation-direction: alternate }
 @keyframes pulse { to { transform: scaleY(.35) } }
-.expanded-art {
-  display: block; width: min(100%, clamp(164px, calc(100dvh - 560px), 408px));
-  border-radius: 28px; margin: 20px auto; transition: border-radius var(--spring);
-}
-[data-playing] .expanded-art { border-radius: 13% 5% }
-.expanded-track-copy { overflow-wrap: anywhere }
+.expanded-track-copy { overflow-wrap: anywhere; padding: 28px 0 16px }
 .expanded-track-copy p { color: var(--on-surface-variant); margin-top: 4px }
 .expanded-progress { margin: 12px 0 }
 .expanded-player-card .player-tools { margin-top: 16px; gap: 4px }
@@ -226,11 +213,6 @@ dialog::backdrop { background: #0006 }
 .primary-play-button[data-active] .icon { animation: enter 260ms ease-out }
 .player-tools .tool-button[aria-pressed=true] { background: var(--secondary-container); border-radius: 20px }
 .primary:enabled:active { border-radius: 16px }
-.filter-button { border: none; background: var(--container-high); transition: border-radius var(--spring), background-color 180ms }
-.library-filters { gap: 4px }
-.filter-button:first-child { border-radius: 24px 8px 8px 24px }
-.filter-button:last-child { border-radius: 8px 24px 24px 8px; margin: 0 }
-.filter-button[aria-pressed=true] { border-radius: 24px; color: var(--on-primary); background: var(--primary) }
 .track-row[data-current] .row-play-icon { border-radius: 10px }
 .row-play-icon { transition: border-radius var(--spring), background-color 180ms }
 @media (max-width: 1120px) {
@@ -238,23 +220,15 @@ dialog::backdrop { background: #0006 }
   .player-actions { gap: 4px }
   :root { --width: calc(100% - 48px) }
 
-  .login-layout { grid-template-columns: 46% 50% }
 }
 @media (max-width: 840px) {
   :root { --width: calc(100% - 32px); scroll-padding-bottom: 112px }
-  .app-shell { margin-top: 0; padding-bottom: calc(88px + env(safe-area-inset-bottom)) }
-  .expanded-art { width: min(90%, 40dvh) }
-  .masthead { height: 64px }
-  .brand { gap: 8px; font-size: 20px }
-  .brand img { width: 32px }
-  .login-layout { width: min(92%, 416px); grid-template-columns: 100%; padding: 24px 0 64px; gap: 40px }
-  .login-layout .record { width: min(86%, 42svh); margin: auto }
+  .app-shell { margin-top: 12px; padding-bottom: calc(88px + env(safe-area-inset-bottom)) }
   .login-form { padding: 24px }
   .login-form p { font: var(--body-medium) }
-  .library-heading { padding-block: 12px 16px }
   h1 { font: var(--headline-small) }
-  .search { width: 56% }
-  .library-toolbar { gap: 8px }
+  .library-toolbar { flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 16px }
+  .search-group { order: 1; width: 100% }
   .filter-button { padding: 0 12px; gap: 4px }
   .track-list { margin-inline: -8px; padding: 4px }
   .track-list-header, .track-cell, .track-number { display: none }
@@ -265,8 +239,7 @@ dialog::backdrop { background: #0006 }
   .mobile-track-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--on-surface-variant); font: var(--body-medium) }
   .player-inner { display: flex; width: 100%; padding: 12px 8px 12px 16px; gap: 4px }
   .mini-progress { display: block; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(to right, var(--primary) var(--player-progress), var(--outline-variant) 0) }
-  .now-button { flex: 1; gap: 12px }
-  .now-art { width: 48px }
+  .now-button { flex: 1; padding-right: 8px }
   .player-center .transport-controls { gap: 4px }
   .player-center .primary-play-button { width: 48px }
   .player-center .transport-controls button:first-child, .player-center .progress-control,
@@ -276,26 +249,28 @@ dialog::backdrop { background: #0006 }
   .queue-position { display: none }
 }
 @media (max-width: 599px) {
-  .library-heading { flex-wrap: wrap }
-  .library-title { display: flex; align-items: baseline; gap: 12px }
-  .search { width: 100% }
-  .album-filter { flex: 1; max-width: 45%; padding-inline: 6px }
-  .filter-button { height: 48px }
-  .album-filter, input[type=range] { height: 48px }
+  .search { gap: 8px; padding-inline: 12px 6px }
+  .search input::placeholder { font: var(--body-medium) }
+  .album-picker { min-width: 112px; width: 36% }
+  .album-picker .icon:first-child { display: none }
+  .album-picker .icon:last-child { right: 12px }
+  .album-filter { padding-inline: 14px 32px }
+  input[type=range] { height: 48px }
   dialog { width: 100%; max-width: none; margin: auto auto 0; border-radius: 28px 28px 0 0; padding-bottom: env(safe-area-inset-bottom) }
-  .expanded-player-dialog { height: 100dvh; max-height: 100dvh; border-radius: 0; background: var(--surface) }
-  .expanded-player-card { min-height: 100%; display: flex; flex-direction: column; justify-content: space-evenly }
-  .expanded-art { margin: 16px auto }
+  .expanded-player-dialog { background: var(--container) }
   .tool-button { padding: 4px 8px }
 }
 @media (max-width: 400px) {
   .filter-button { padding: 0 10px }
-  .filter-button .icon { display: none }
-  .album-filter { font-size: 13px }
+  .album-filter, .search input::placeholder { font-size: 13px }
   .login-form { padding: 20px }
-  .now-button, .track-main-action { gap: 8px }
-  .player-inner { gap: 0; padding-left: 8px }
-  .now-art { width: 40px }
+  .track-main-action { gap: 8px }
+  .player-inner { gap: 0; padding-left: 16px }
+}
+@media (max-width: 360px) {
+  .filter-button .icon, .search .icon { display: none }
+  .album-picker { min-width: 96px; width: 33% }
+  .album-filter { padding-inline: 10px 28px }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important }

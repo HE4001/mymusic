@@ -248,7 +248,6 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
         <button type="button" className="icon-button" aria-label="关闭完整播放器"
           onClick={() => setExpanded(false)}><Icon name="close" /></button>
       </div>
-      <img className="expanded-art" src="/cover.svg" alt="" />
       <div className="expanded-track-copy">
         <h2 id="expanded-player-title">{shownTrack?.title || '暂无歌曲'}</h2>
         <p>{shownTrack ? metadata : ''}</p>
@@ -272,7 +271,6 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
           <button type="button" className="now-button" disabled={!shownTrack}
             aria-label={shownTrack ? `打开完整播放器，${shownTrack.title}，${subtitle}` : '暂无歌曲'}
             onClick={() => setExpanded(true)}>
-            <span className="now-art" aria-hidden="true" />
             <span className="now-copy">
               <strong title={shownTrack?.title}>{shownTrack?.title || '暂无歌曲'}</strong>
               <span className={error ? 'is-error' : undefined} title={subtitle}>{subtitle}</span>
