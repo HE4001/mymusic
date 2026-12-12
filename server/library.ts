@@ -202,6 +202,7 @@ export function toPublicLibrary(library: ServerLibrary): Library {
 }
 
 const library = validateLibrary(librarySource as unknown);
+export const libraryVersion = library.updatedAt;
 const tracksById = new Map(library.tracks.map((track) => [track.id, track]));
 
 export function getLibrary(): Library {

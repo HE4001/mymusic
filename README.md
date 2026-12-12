@@ -1,6 +1,6 @@
 # 云端音乐
 
-使用 React、TypeScript 和 Vite 构建的私人音乐播放器，部署于 Cloudflare Pages。Pages Functions 提供共享密码登录、曲库和短期播放地址，浏览器通过原生 Audio 直接播放私有 Backblaze B2 音频。
+使用 React、TypeScript 和 Vite 构建的私人音乐播放器，部署于 Cloudflare Pages。Pages Functions 提供共享密码登录、曲库和音频流，通过 Cloudflare 边缘缓存按需读取私有 Backblaze B2 音频。
 
 支持按歌曲、歌手和专辑搜索、专辑筛选、收藏、按筛选结果播放全部、播放队列、顺序/随机/单曲循环、进度恢复和系统媒体控制。收藏与播放偏好保存在当前浏览器，不跨设备同步。网页不提供上传或转码。
 
@@ -64,4 +64,6 @@ Cloudflare Pages 项目名为 `cloud-music`，构建命令为 `npm run build`，
 
 如需每次部署前从 B2 同步曲库，将 Pages 构建命令改为 `npm run build:b2`，并为构建环境提供 B2 配置。普通构建只使用已有清单。
 
-音频直接来自 B2，当前原生 Audio 播放不要求桶配置 CORS，也不经过 Cloudflare 音频代理。iOS 音量使用设备按键；锁屏、后台跨曲和编码兼容性需在目标设备上确认。
+`/api/stream` 每次请求先验证登录，再按 8 MiB 分块读取音频。各 Cloudflare 节点独立缓存，最长 30 天，可能提前淘汰。响应头 `X-Audio-Cache` 表示本次请求首个数据块的状态（HIT、MISS 或 BYPASS）。同路径替换音频时，请更新 `server/library.json` 的 `updatedAt` 并重新部署，以切换缓存版本。
+
+iOS 音量使用设备按键；锁屏、后台跨曲和编码兼容性需在目标设备上确认。
