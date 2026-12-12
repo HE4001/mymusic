@@ -6,7 +6,7 @@ const paths = {
   logout: 'M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5',
   music: 'M9 18V6l12-3v12M9 18a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
   play: 'm8 5 11 7-11 7Z',
-  pause: 'M8 5v14M16 5v14',
+  pause: 'M7 5h2v14H7zM15 5h2v14h-2z',
   previous: 'M5 5v14m14-14L8 12l11 7Z',
   next: 'M19 5v14M5 5l11 7-11 7Z',
   heart: 'M20.5 5.5a5 5 0 0 0-7 0L12 7l-1.5-1.5a5 5 0 0 0-7 7L12 21l8.5-8.5a5 5 0 0 0 0-7Z',
@@ -24,7 +24,7 @@ export function Icon({ name, filled = false }: { name: keyof typeof paths; fille
     <svg
       className="icon"
       viewBox="0 0 24 24"
-      fill={filled ? 'currentColor' : 'none'}
+      fill={filled || name === 'pause' ? 'currentColor' : 'none'}
       stroke="currentColor"
       strokeWidth="1.6"
       strokeLinecap="round"

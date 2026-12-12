@@ -1,12 +1,12 @@
 import { Icon } from './Icon';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import type { PlaybackMode, PlaybackStatus, PlayerController } from '../types';
+import type { PlaybackMode, PlaybackStatus, PlayerController, Track } from '../types';
 import { formatTime } from './TrackList';
 
 interface PlayerBarProps {
   controller: PlayerController;
   onStart: () => void;
-  canStart: boolean;
+  preview?: Track;
   onOpenQueue: () => void;
 }
 
@@ -32,7 +32,7 @@ function nextMode(mode: PlaybackMode): PlaybackMode {
   return MODE_ORDER[(index + 1) % MODE_ORDER.length];
 }
 
-export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: PlayerBarProps) {
+export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerBarProps) {
   const {
     currentTrack,
     status,
@@ -86,15 +86,27 @@ export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: Player
     if (!expanded && dialog.open) dialog.close();
   }, [expanded]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 841px)');
+    const resize = () => {
+      cancelSeek();
+      if (desktop.matches) setExpanded(false);
+    };
+    desktop.addEventListener('change', resize);
+    return () => desktop.removeEventListener('change', resize);
+  }, [cancelSeek]);
+
+  const shownTrack = currentTrack ?? preview;
   const hasTrack = currentTrack !== null;
   const isPlaying = status === 'playing';
   const isBusy = status === 'loading' || status === 'buffering';
   const shouldPause = isPlaying || isBusy;
   const shownTime = seekPreview ?? currentTime;
   const safeDuration = duration !== null && Number.isFinite(duration) && duration > 0 ? duration : null;
-  const rangeMax = safeDuration ?? 1;
+  const shownDuration = safeDuration ?? shownTrack?.duration ?? null;
+  const rangeMax = shownDuration ?? 1;
   const rangeValue = Math.min(Math.max(shownTime, 0), rangeMax);
-  const isFavorite = currentTrack ? favorites.includes(currentTrack.id) : false;
+  const isFavorite = shownTrack ? favorites.includes(shownTrack.id) : false;
   const mobileMessage = error || notice;
 
   useEffect(() => {
@@ -165,8 +177,9 @@ export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: Player
         max={rangeMax}
         step="0.1"
         value={rangeValue}
+        style={{ '--filled': `${rangeValue / rangeMax * 100}%` } as React.CSSProperties}
         disabled={!canSeek || safeDuration === null}
-        aria-valuetext={`${formatTime(shownTime)} / ${formatTime(safeDuration)}`}
+        aria-valuetext={`${formatTime(shownTime)} / ${formatTime(shownDuration)}`}
         onPointerDown={(event) => beginPointerSeek(event, rangeValue)}
         onChange={(event) => previewSeek(Number(event.target.value), event.currentTarget)}
         onPointerUp={commitPointerSeek}
@@ -175,7 +188,7 @@ export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: Player
         onKeyUp={commitSeek}
         onBlur={commitSeek}
       />
-      <span className="time-readout">{formatTime(safeDuration)}</span>
+      <span className="time-readout">{formatTime(shownDuration)}</span>
     </div>
   );
 
@@ -189,8 +202,9 @@ export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: Player
       <button
         type="button"
         className="primary-play-button"
+        data-active={shouldPause || undefined}
         aria-label={shouldPause ? '暂停' : '播放'}
-        disabled={!hasTrack && !canStart}
+        disabled={!hasTrack && !preview}
         onClick={!hasTrack ? onStart : shouldPause ? pause : toggle}
       >
         <Icon name={shouldPause ? 'pause' : 'play'} filled={!shouldPause} />
@@ -201,21 +215,21 @@ export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: Player
     </div>
   );
 
-  const renderCurrentTrackInfo = (showMessage = false) => {
+  const renderCurrentTrackInfo = () => {
     const secondaryText =
-      showMessage && mobileMessage
+      mobileMessage
         ? mobileMessage
         : currentTrack
           ? currentTrack.artist || '未知歌手'
-          : statusText(status);
+          : preview ? '待播放' : statusText(status);
 
     return (
       <>
         <span className="now-art" aria-hidden="true" />
         <span className="now-copy">
-          <strong title={currentTrack?.title}>{currentTrack?.title || '还没有播放歌曲'}</strong>
+          <strong title={shownTrack?.title}>{shownTrack?.title || '暂无歌曲'}</strong>
           <span
-            className={showMessage && mobileMessage ? (error ? 'is-error' : 'is-notice') : undefined}
+            className={mobileMessage ? (error ? 'is-error' : 'is-notice') : undefined}
             title={secondaryText}
           >
             {secondaryText}
@@ -225,72 +239,69 @@ export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: Player
     );
   };
 
+  const fullPlayer = (mobile: boolean) => (
+    <div className="expanded-player-card" data-playing={isPlaying || undefined}>
+      <div className="dialog-heading">
+        <span role="status">
+          <span className="equalizer" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+          {hasTrack ? statusText(status) : '待播放'}
+        </span>
+        {mobile && <button type="button" className="icon-button" aria-label="关闭完整播放器"
+          onClick={() => setExpanded(false)}><Icon name="close" /></button>}
+      </div>
+      <img className="expanded-art" src="/cover.svg" alt="" />
+      <div className="expanded-track-copy">
+        <h2 id={mobile ? "expanded-player-title" : "desktop-player-title"}>{shownTrack?.title || '暂无歌曲'}</h2>
+        <p>{shownTrack ? shownTrack.artist || '未知歌手' : ''}{shownTrack?.album ? ` · ${shownTrack.album}` : ''}</p>
+      </div>
+      <div className="expanded-progress">{renderProgress(mobile ? 'expanded-player-progress' : 'desktop-player-progress')}</div>
+      {transport()}
+      <div className="expanded-tools">
+        <button
+          type="button"
+          className="tool-button"
+          aria-label={`当前为${MODE_LABEL[mode]}，点击切换`}
+          onClick={() => setMode(nextMode(mode))}
+        >
+          <Icon name={mode === 'repeat-one' ? 'repeat' : mode} />
+          <span>{MODE_LABEL[mode]}</span>
+        </button>
+        <button
+          type="button"
+          className="tool-button"
+          aria-label={isFavorite ? '取消收藏当前歌曲' : '收藏当前歌曲'}
+          aria-pressed={isFavorite}
+          disabled={!shownTrack}
+          onClick={() => shownTrack && toggleFavorite(shownTrack.id)}
+        >
+          <Icon name="heart" filled={isFavorite} />
+          <span>{isFavorite ? '已收藏' : '收藏'}</span>
+        </button>
+        <button type="button" className="tool-button" aria-label="打开播放队列" onClick={mobile ? openQueueFromExpanded : onOpenQueue}>
+          <Icon name="queue" />
+          <span>队列</span>
+        </button>
+      </div>
+      {!mobile && <label className="volume-control">
+        <Icon name="volume" />
+        <input type="range" aria-label="音量" min="0" max="1" step="0.01" value={volume}
+          style={{ '--filled': `${volume * 100}%` } as React.CSSProperties}
+          aria-valuetext={`${Math.round(volume * 100)}%`}
+          onChange={event => setVolume(Number(event.target.value))} />
+      </label>}
+      {error ? (
+        <div className="expanded-message player-error" role="alert">
+          <span>{error}</span>
+          <button type="button" onClick={retry}>重试</button>
+        </div>
+      ) : notice ? <p className="expanded-message" role="status">{notice}</p> : null}
+    </div>
+  );
+
   return (
     <>
-      <footer className="player-bar" aria-label="播放器">
-        <div className="desktop-player">
-          <div className="now-playing">
-            <button className="now-button" disabled={!hasTrack} aria-label="打开完整播放器" onClick={() => setExpanded(true)}>
-              {renderCurrentTrackInfo()}
-            </button>
-            {currentTrack ? (
-              <button
-                type="button"
-                className="favorite-button player-favorite"
-                aria-label={isFavorite ? '取消收藏当前歌曲' : '收藏当前歌曲'}
-                aria-pressed={isFavorite}
-                onClick={() => toggleFavorite(currentTrack.id)}
-              >
-                <Icon name="heart" filled={isFavorite} />
-              </button>
-            ) : null}
-          </div>
-
-          <div className="desktop-center-controls">
-            {transport()}
-            {renderProgress('desktop-player-progress')}
-          </div>
-
-          <div className="player-tools">
-            <button
-              type="button"
-              className="tool-button"
-              aria-label={`当前为${MODE_LABEL[mode]}，点击切换`}
-              title={MODE_LABEL[mode]}
-              onClick={() => setMode(nextMode(mode))}
-            >
-              <Icon name={mode === 'repeat-one' ? 'repeat' : mode} />
-              <span>{MODE_LABEL[mode]}</span>
-            </button>
-            <label className="volume-control">
-              <Icon name="volume" />
-              <span className="visually-hidden">音量</span>
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.01"
-                value={volume}
-                aria-valuetext={`${Math.round(volume * 100)}%`}
-                onChange={(event) => setVolume(Number(event.target.value))}
-              />
-            </label>
-            <button type="button" className="tool-button" aria-label="打开播放队列" onClick={onOpenQueue}>
-              <Icon name="queue" />
-              <span>队列</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="player-message" aria-live="polite">
-          {error ? (
-            <span className="player-error" role="alert">
-              {error}
-              <button type="button" onClick={retry}>重试</button>
-            </span>
-          ) : notice ? <span>{notice}</span> : <span className="visually-hidden">{hasTrack ? statusText(status) : ''}</span>}
-        </div>
-
+      <aside className="desktop-player" aria-label="播放器">{fullPlayer(false)}</aside>
+      <footer className="player-bar" aria-label="迷你播放器">
         <div className="mobile-mini-player">
           <div
             className="mini-progress"
@@ -300,11 +311,11 @@ export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: Player
           <button
             type="button"
             className="mobile-now-button"
-            aria-label={hasTrack ? `打开完整播放器${mobileMessage ? `：${mobileMessage}` : ''}` : '还没有播放歌曲'}
-            disabled={!hasTrack}
+            aria-label={shownTrack ? `打开完整播放器${mobileMessage ? `：${mobileMessage}` : ''}` : '还没有播放歌曲'}
+            disabled={!shownTrack}
             onClick={() => setExpanded(true)}
           >
-            {renderCurrentTrackInfo(true)}
+            {renderCurrentTrackInfo()}
           </button>
           {transport(true)}
           <button className="icon-button" aria-label="打开播放队列" onClick={onOpenQueue}><Icon name="queue" /></button>
@@ -321,53 +332,8 @@ export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: Player
           if (event.target === event.currentTarget) setExpanded(false);
         }}
       >
-        <div className="expanded-player-card">
-          <div className="dialog-heading">
-            <span>{statusText(status)}</span>
-            <button type="button" className="icon-button" aria-label="关闭完整播放器" onClick={() => setExpanded(false)}><Icon name="close" /></button>
-          </div>
-          <img className="expanded-art" src="/cover.svg" alt="" />
-          <div className="expanded-track-copy">
-            <h2 id="expanded-player-title">{currentTrack?.title || '还没有播放歌曲'}</h2>
-            <p>{currentTrack?.artist || '未知歌手'}{currentTrack?.album ? ` · ${currentTrack.album}` : ''}</p>
-          </div>
-          <div className="expanded-progress">{renderProgress('expanded-player-progress')}</div>
-          {transport()}
-          <div className="expanded-tools">
-            <button
-              type="button"
-              className="tool-button"
-              aria-label={`当前为${MODE_LABEL[mode]}，点击切换`}
-              onClick={() => setMode(nextMode(mode))}
-            >
-              <Icon name={mode === 'repeat-one' ? 'repeat' : mode} />
-              <span>{MODE_LABEL[mode]}</span>
-            </button>
-            <button
-              type="button"
-              className="tool-button"
-              aria-label={isFavorite ? '取消收藏当前歌曲' : '收藏当前歌曲'}
-              aria-pressed={isFavorite}
-              disabled={!currentTrack}
-              onClick={() => currentTrack && toggleFavorite(currentTrack.id)}
-            >
-              <Icon name="heart" filled={isFavorite} />
-              <span>{isFavorite ? '已收藏' : '收藏'}</span>
-            </button>
-            <button type="button" className="tool-button" aria-label="打开播放队列" onClick={openQueueFromExpanded}>
-              <Icon name="queue" />
-              <span>队列</span>
-            </button>
-          </div>
-          {error ? (
-            <div className="expanded-message player-error" role="alert">
-              <span>{error}</span>
-              <button type="button" onClick={retry}>重试</button>
-            </div>
-          ) : notice ? <p className="expanded-message" role="status">{notice}</p> : null}
-        </div>
+        {expanded && fullPlayer(true)}
       </dialog>
     </>
   );
 }
-

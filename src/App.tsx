@@ -1,4 +1,3 @@
-import { RecordSleeve } from './components/Brand';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AuthGate } from './components/AuthGate';
 import { Icon } from './components/Icon';
@@ -112,11 +111,14 @@ function LibraryApp() {
     });
   }, [album, favoriteIds, filter, query, tracks]);
 
-  const playAll = useCallback(() => {
-    if (!filteredTracks.length) return;
+  const startFiltered = useCallback(() => {
+    if (filteredTracks.length) player.startQueue(filteredTracks);
+  }, [filteredTracks, player.startQueue]);
+
+  function playAll() {
     player.setMode('sequence');
-    player.startQueue(filteredTracks);
-  }, [filteredTracks, player.setMode, player.startQueue]);
+    startFiltered();
+  }
 
   const closeQueue = useCallback(() => setQueueOpen(false), []);
   const retryLibrary = useCallback(() => setReloadKey((value) => value + 1), []);
@@ -136,12 +138,12 @@ function LibraryApp() {
 
       event.preventDefault();
       if (player.currentTrack) player.toggle();
-      else playAll();
+      else startFiltered();
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [player.toggle, player.currentTrack, playAll]);
+  }, [player.toggle, player.currentTrack, startFiltered]);
 
   const selectTrack = useCallback(
     (track: Track, queue: Track[]) => {
@@ -168,27 +170,25 @@ function LibraryApp() {
     <div className="app-shell">
       <main className="library-panel" id="main-content">
         <div className="library-heading">
-          <RecordSleeve />
-          <div>
-            <p className="eyebrow">PRIVATE COLLECTION</p>
-            <h1>{filter === 'favorites' ? '我的收藏' : '我的音乐库'}</h1>
-            <div className="collection-actions">
-              <button className="primary" disabled={!filteredTracks.length} onClick={playAll}>
-                <Icon name="play" filled />播放全部
-              </button>
-              {libraryState === 'ready' && <span aria-live="polite">{filteredTracks.length} 首歌曲</span>}
-            </div>
+          <div className="library-title">
+            <h1>我的音乐库</h1>
+            {libraryState === 'ready' && <span className="result-count" aria-live="polite">{filteredTracks.length} 首歌曲</span>}
           </div>
-        </div>
-
-        <div className="library-toolbar">
-          <FilterButtons value={filter} favoriteCount={favoriteIds.size} onChange={setFilter} />
           <label className="search">
             <Icon name="search" />
             <input type="search" placeholder="搜索歌曲、歌手、专辑" aria-label="搜索歌曲、歌手、专辑"
               value={query} onChange={event => setQuery(event.target.value)} />
           </label>
-          {albums.length > 0 && <select className="album-filter" aria-label="筛选专辑" value={album} onChange={event => setAlbum(event.target.value)}>
+          <div className="collection-actions">
+            <button className="primary" disabled={!filteredTracks.length} onClick={playAll}>
+              <Icon name="play" filled />播放全部
+            </button>
+          </div>
+        </div>
+
+        <div className="library-toolbar">
+          <FilterButtons value={filter} favoriteCount={favoriteIds.size} onChange={setFilter} />
+          {albums.length > 0 && <select className="album-filter" data-selected={!!album || undefined} aria-label="筛选专辑" value={album} onChange={event => setAlbum(event.target.value)}>
             <option value="">全部专辑</option>
             {albums.map(name => <option key={name} value={name}>{name}</option>)}
           </select>}
@@ -243,7 +243,7 @@ function LibraryApp() {
         ) : null}
       </main>
 
-      <PlayerBar controller={player} onStart={playAll} canStart={filteredTracks.length > 0} onOpenQueue={() => setQueueOpen(true)} />
+      <PlayerBar controller={player} onStart={startFiltered} preview={filteredTracks[0]} onOpenQueue={() => setQueueOpen(true)} />
       <QueuePanel
         open={queueOpen}
         queue={player.queue}

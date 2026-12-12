@@ -233,13 +233,14 @@ export function AuthGate({ children }: { children: ReactNode }) {
         <form className="login-form" onSubmit={event => void login(event)}>
           <h1>欢迎回来</h1>
           <p>输入访问密码，收听你的私人音乐收藏。</p>
-          <label htmlFor="site-password">访问密码</label>
-          <div className="password-field">
+          <div className="password-field" data-error={!!error || undefined}>
+            <label htmlFor="site-password">访问密码</label>
             <Icon name="lock" />
             <input id="site-password" name="password" type={visible ? 'text' : 'password'}
               placeholder="请输入访问密码" autoComplete="current-password" autoCapitalize="none"
               spellCheck={false} required maxLength={1024} value={password}
-              onChange={event => setPassword(event.target.value)} aria-describedby="login-error" />
+              onChange={event => { setPassword(event.target.value); setError(''); }}
+              aria-invalid={!!error} aria-describedby="login-error" />
             <button type="button" className="icon-button" aria-label={visible ? '隐藏密码' : '显示密码'}
               onClick={() => setVisible(!visible)}><Icon name={visible ? 'hidden' : 'eye'} /></button>
           </div>

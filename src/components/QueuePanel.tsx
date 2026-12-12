@@ -36,7 +36,10 @@ export const QueuePanel = memo(function QueuePanel({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
@@ -53,10 +56,7 @@ export const QueuePanel = memo(function QueuePanel({
     >
       <section className="queue-panel">
         <header className="queue-heading">
-          <div>
-            <p className="eyebrow">当前播放顺序</p>
-            <h2 id="queue-title">播放队列</h2>
-          </div>
+          <h2 id="queue-title">播放队列</h2>
           <button type="button" className="icon-button close-dialog" aria-label="关闭播放队列" onClick={onClose}><Icon name="close" /></button>
         </header>
 

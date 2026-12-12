@@ -1,0 +1,35 @@
+/* Material 3 color roles and type scale */
+:root {
+  color-scheme: dark;
+  --primary: #ffac84;
+  --on-primary: #511e04;
+  --primary-container: #ff804a;
+  --on-primary-container: #351000;
+  --secondary-container: #593d31;
+  --on-secondary-container: #ffdbc9;
+  --surface: #141313;
+  --container-low: #1d1c1c;
+  --container: #252323;
+  --container-high: #302e2e;
+  --container-highest: #3b3838;
+  --on-surface: #f4ede9;
+  --on-surface-variant: #c9bfb9;
+  --outline: #92857f;
+  --outline-variant: #514945;
+  --error: #ffb4ab;
+  --spring: 420ms cubic-bezier(.2, 1.45, .35, 1);
+  --font: Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --headline-large: 700 32px/40px var(--font);
+  --headline-small: 600 24px/32px var(--font);
+  --title-large: 600 22px/28px var(--font);
+  --body-large: 400 16px/24px var(--font);
+  --body-medium: 400 14px/20px var(--font);
+  --body-small: 400 12px/16px var(--font);
+  --label-large: 600 14px/20px var(--font);
+  --width: min(calc(100% - 64px), 1520px);
+  font: var(--body-medium);
+  background: var(--surface);
+  color: var(--on-surface);
+  accent-color: var(--primary);
+  scroll-padding-block: 16px;
+}
