@@ -1,3 +1,4 @@
+import { RecordSleeve } from './components/Brand';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AuthGate } from './components/AuthGate';
 import { Icon } from './components/Icon';
@@ -42,7 +43,7 @@ function FilterButtons({
         aria-pressed={value === 'all'}
         onClick={() => onChange('all')}
       >
-        <Icon name="queue" />
+        <Icon name="music" />
         <span>全部音乐</span>
       </button>
       <button
@@ -69,6 +70,7 @@ function LibraryApp() {
   const [loadError, setLoadError] = useState<LoadError | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [filter, setFilter] = useState<Filter>('all');
+  const [query, setQuery] = useState('');
   const [album, setAlbum] = useState('');
   const [queueOpen, setQueueOpen] = useState(false);
 
@@ -101,13 +103,22 @@ function LibraryApp() {
   const favoriteIds = useMemo(() => new Set(player.favorites), [player.favorites]);
   const albums = useMemo(() => [...new Set(tracks.map(track => track.album).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN')), [tracks]);
   const filteredTracks = useMemo(() => {
+    const terms = query.trim().toLowerCase().split(/\s+/);
     return tracks.filter((track) => {
       if (album && track.album !== album) return false;
       if (filter === 'favorites' && !favoriteIds.has(track.id)) return false;
-      return true;
+      const fields = [track.title, track.artist, track.album].join(' ').toLowerCase();
+      return terms.every(term => fields.includes(term));
     });
-  }, [album, favoriteIds, filter, tracks]);
+  }, [album, favoriteIds, filter, query, tracks]);
 
+  const playAll = useCallback(() => {
+    if (!filteredTracks.length) return;
+    player.setMode('sequence');
+    player.startQueue(filteredTracks);
+  }, [filteredTracks, player.setMode, player.startQueue]);
+
+  const closeQueue = useCallback(() => setQueueOpen(false), []);
   const retryLibrary = useCallback(() => setReloadKey((value) => value + 1), []);
 
   useEffect(() => {
@@ -124,12 +135,13 @@ function LibraryApp() {
       }
 
       event.preventDefault();
-      player.toggle();
+      if (player.currentTrack) player.toggle();
+      else playAll();
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [player.toggle]);
+  }, [player.toggle, player.currentTrack, playAll]);
 
   const selectTrack = useCallback(
     (track: Track, queue: Track[]) => {
@@ -149,83 +161,89 @@ function LibraryApp() {
     [player.currentTrack?.id, player.pause, player.selectTrack, player.status],
   );
 
-  const sectionTitle = filter === 'favorites' ? '我的收藏' : '全部音乐';
   const noResults = tracks.length > 0 && filteredTracks.length === 0;
+  const emptyFavorites = filter === 'favorites' && !favoriteIds.size;
 
   return (
     <div className="app-shell">
-      <div className="workspace">
-
-        <main className="library-panel" id="main-content">
-          <div className="library-heading">
-            <div>
-              <p className="eyebrow">我的资料库</p>
-              <h1>{sectionTitle}</h1>
+      <main className="library-panel" id="main-content">
+        <div className="library-heading">
+          <RecordSleeve />
+          <div>
+            <p className="eyebrow">PRIVATE COLLECTION</p>
+            <h1>{filter === 'favorites' ? '我的收藏' : '我的音乐库'}</h1>
+            <div className="collection-actions">
+              <button className="primary" disabled={!filteredTracks.length} onClick={playAll}>
+                <Icon name="play" filled />播放全部
+              </button>
+              {libraryState === 'ready' && <span aria-live="polite">{filteredTracks.length} 首歌曲</span>}
             </div>
-            {libraryState === 'ready' ? (
-              <span className="track-total" aria-live="polite">
-                {filteredTracks.length} 首
-              </span>
-            ) : null}
           </div>
+        </div>
 
-          <div className="library-toolbar">
-            <FilterButtons value={filter} favoriteCount={player.favorites.length} onChange={setFilter} />
-            {albums.length > 0 ? <select className="album-filter" aria-label="筛选专辑" value={album} onChange={event => setAlbum(event.target.value)}>
-              <option value="">全部专辑（{albums.length}）</option>
-              {albums.map(name => <option key={name} value={name}>{name}</option>)}
-            </select> : null}
+        <div className="library-toolbar">
+          <FilterButtons value={filter} favoriteCount={favoriteIds.size} onChange={setFilter} />
+          <label className="search">
+            <Icon name="search" />
+            <input type="search" placeholder="搜索歌曲、歌手、专辑" aria-label="搜索歌曲、歌手、专辑"
+              value={query} onChange={event => setQuery(event.target.value)} />
+          </label>
+          {albums.length > 0 && <select className="album-filter" aria-label="筛选专辑" value={album} onChange={event => setAlbum(event.target.value)}>
+            <option value="">全部专辑</option>
+            {albums.map(name => <option key={name} value={name}>{name}</option>)}
+          </select>}
+        </div>
+
+        {libraryState === 'loading' ? (
+          <div className="state-panel" role="status" aria-live="polite">
+            <span className="loading-indicator" aria-hidden="true" />
+            <h3>正在加载曲库</h3>
+            <p>正在读取歌曲列表。</p>
           </div>
+        ) : null}
 
-          {libraryState === 'loading' ? (
-            <div className="state-panel" role="status" aria-live="polite">
-              <span className="loading-indicator" aria-hidden="true" />
-              <h3>正在加载曲库</h3>
-              <p>正在读取歌曲列表。</p>
+        {libraryState === 'error' && loadError ? (
+          <div className="state-panel state-panel-error" role="alert">
+            <span className="state-icon" aria-hidden="true">!</span>
+            <h3>曲库加载失败</h3>
+            <p>{loadError.message}</p>
+            <div className="state-actions">
+              <button type="button" className="secondary-action" onClick={retryLibrary}>重试</button>
             </div>
-          ) : null}
+          </div>
+        ) : null}
 
-          {libraryState === 'error' && loadError ? (
-            <div className="state-panel state-panel-error" role="alert">
-              <span className="state-icon" aria-hidden="true">!</span>
-              <h3>曲库加载失败</h3>
-              <p>{loadError.message}</p>
-              <div className="state-actions">
-                <button type="button" className="secondary-action" onClick={retryLibrary}>重试</button>
-              </div>
-            </div>
-          ) : null}
+        {libraryState === 'ready' && tracks.length === 0 ? (
+          <div className="state-panel" role="status">
+            <span className="state-icon"><Icon name="queue" /></span>
+            <h3>曲库还没有歌曲</h3>
+            <p>添加歌曲后，即可在这里浏览和播放。</p>
+          </div>
+        ) : null}
 
-          {libraryState === 'ready' && tracks.length === 0 ? (
-            <div className="state-panel" role="status">
-              <span className="state-icon"><Icon name="queue" /></span>
-              <h3>曲库还没有歌曲</h3>
-              <p>添加歌曲后，即可在这里浏览和播放。</p>
-            </div>
-          ) : null}
+        {libraryState === 'ready' && noResults ? (
+          <div className="state-panel" role="status">
+            <span className="state-icon"><Icon name="search" /></span>
+            <h3>{emptyFavorites ? '还没有收藏歌曲' : '没有找到匹配歌曲'}</h3>
+            {emptyFavorites ? <p>在歌曲列表中点按爱心即可收藏。</p> :
+              <button className="secondary-action" onClick={() => { setQuery(''); setAlbum(''); }}>清除筛选</button>}
+          </div>
+        ) : null}
 
-          {libraryState === 'ready' && noResults ? (
-            <div className="state-panel" role="status">
-              <span className="state-icon"><Icon name="search" /></span>
-              <h3>{filter === 'favorites' && !album ? '还没有收藏歌曲' : '没有找到匹配歌曲'}</h3>
-              <p>{album ? '切换专辑或查看全部音乐。' : '在歌曲列表中点按爱心即可收藏。'}</p>
-            </div>
-          ) : null}
+        {libraryState === 'ready' && filteredTracks.length > 0 ? (
+          <TrackList
+            key={JSON.stringify([filter, album, query])}
+            tracks={filteredTracks}
+            currentTrackId={player.currentTrack?.id ?? null}
+            playbackStatus={player.status}
+            favorites={favoriteIds}
+            onSelect={selectTrack}
+            onToggleFavorite={player.toggleFavorite}
+          />
+        ) : null}
+      </main>
 
-          {libraryState === 'ready' && filteredTracks.length > 0 ? (
-            <TrackList
-              tracks={filteredTracks}
-              currentTrackId={player.currentTrack?.id ?? null}
-              playbackStatus={player.status}
-              favorites={favoriteIds}
-              onSelect={selectTrack}
-              onToggleFavorite={player.toggleFavorite}
-            />
-          ) : null}
-        </main>
-      </div>
-
-      <PlayerBar controller={player} onOpenQueue={() => setQueueOpen(true)} />
+      <PlayerBar controller={player} onStart={playAll} canStart={filteredTracks.length > 0} onOpenQueue={() => setQueueOpen(true)} />
       <QueuePanel
         open={queueOpen}
         queue={player.queue}
@@ -233,7 +251,7 @@ function LibraryApp() {
         currentTrackId={player.currentTrack?.id ?? null}
         playbackStatus={player.status}
         favorites={favoriteIds}
-        onClose={() => setQueueOpen(false)}
+        onClose={closeQueue}
         onPlay={player.playQueued}
         onToggleFavorite={player.toggleFavorite}
       />

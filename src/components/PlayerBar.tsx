@@ -5,6 +5,8 @@ import { formatTime } from './TrackList';
 
 interface PlayerBarProps {
   controller: PlayerController;
+  onStart: () => void;
+  canStart: boolean;
   onOpenQueue: () => void;
 }
 
@@ -30,7 +32,7 @@ function nextMode(mode: PlaybackMode): PlaybackMode {
   return MODE_ORDER[(index + 1) % MODE_ORDER.length];
 }
 
-export function PlayerBar({ controller, onOpenQueue }: PlayerBarProps) {
+export function PlayerBar({ controller, onOpenQueue, onStart, canStart }: PlayerBarProps) {
   const {
     currentTrack,
     status,
@@ -188,8 +190,8 @@ export function PlayerBar({ controller, onOpenQueue }: PlayerBarProps) {
         type="button"
         className="primary-play-button"
         aria-label={shouldPause ? '暂停' : '播放'}
-        disabled={!hasTrack}
-        onClick={shouldPause ? pause : toggle}
+        disabled={!hasTrack && !canStart}
+        onClick={!hasTrack ? onStart : shouldPause ? pause : toggle}
       >
         <Icon name={shouldPause ? 'pause' : 'play'} filled={!shouldPause} />
       </button>
@@ -228,7 +230,9 @@ export function PlayerBar({ controller, onOpenQueue }: PlayerBarProps) {
       <footer className="player-bar" aria-label="播放器">
         <div className="desktop-player">
           <div className="now-playing">
-            {renderCurrentTrackInfo()}
+            <button className="now-button" disabled={!hasTrack} aria-label="打开完整播放器" onClick={() => setExpanded(true)}>
+              {renderCurrentTrackInfo()}
+            </button>
             {currentTrack ? (
               <button
                 type="button"
@@ -284,7 +288,7 @@ export function PlayerBar({ controller, onOpenQueue }: PlayerBarProps) {
               {error}
               <button type="button" onClick={retry}>重试</button>
             </span>
-          ) : notice ? <span>{notice}</span> : <span>{hasTrack ? statusText(status) : ''}</span>}
+          ) : notice ? <span>{notice}</span> : <span className="visually-hidden">{hasTrack ? statusText(status) : ''}</span>}
         </div>
 
         <div className="mobile-mini-player">
@@ -303,6 +307,7 @@ export function PlayerBar({ controller, onOpenQueue }: PlayerBarProps) {
             {renderCurrentTrackInfo(true)}
           </button>
           {transport(true)}
+          <button className="icon-button" aria-label="打开播放队列" onClick={onOpenQueue}><Icon name="queue" /></button>
         </div>
       </footer>
 
@@ -321,7 +326,7 @@ export function PlayerBar({ controller, onOpenQueue }: PlayerBarProps) {
             <span>{statusText(status)}</span>
             <button type="button" className="icon-button" aria-label="关闭完整播放器" onClick={() => setExpanded(false)}><Icon name="close" /></button>
           </div>
-          <div className="expanded-art" aria-hidden="true"><span>33⅓</span></div>
+          <img className="expanded-art" src="/cover.svg" alt="" />
           <div className="expanded-track-copy">
             <h2 id="expanded-player-title">{currentTrack?.title || '还没有播放歌曲'}</h2>
             <p>{currentTrack?.artist || '未知歌手'}{currentTrack?.album ? ` · ${currentTrack.album}` : ''}</p>

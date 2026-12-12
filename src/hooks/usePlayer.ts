@@ -556,19 +556,24 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     });
   }, [directPlayback, pause, restartTrack, safePlay, setQueue, setStatus]);
 
-  const selectTrack = useCallback(
+  const startTrack = useCallback(
     (track: Track, nextTracks: Track[]) => {
-      if (track.id === currentTrackIdRef.current) {
-        toggle();
-        return;
-      }
       setQueue(createQueueSnapshot(nextTracks, track.id));
       historyRef.current = [];
       shuffleVisitedRef.current = new Set([track.id]);
       void loadTrackRef.current(track.id, 0, true, { resetRecovery: true });
     },
-    [setQueue, toggle],
+    [setQueue],
   );
+
+  const startQueue = useCallback((tracks: Track[]) => {
+    if (tracks.length) startTrack(tracks[0], tracks);
+  }, [startTrack]);
+
+  const selectTrack = useCallback((track: Track, tracks: Track[]) => {
+    if (track.id === currentTrackIdRef.current) toggle();
+    else startTrack(track, tracks);
+  }, [startTrack, toggle]);
 
   const playQueued = useCallback(
     (id: string) => {
@@ -927,6 +932,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     canSeek: mediaReady && duration !== null && duration > 0,
     error,
     notice,
+    startQueue,
     selectTrack,
     playQueued,
     toggle,

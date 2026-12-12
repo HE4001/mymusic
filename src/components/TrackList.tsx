@@ -1,5 +1,5 @@
 import { Icon } from './Icon';
-import { useEffect, useState } from 'react';
+import { memo, useState } from 'react';
 import type { PlaybackStatus, Track } from '../types';
 
 const PAGE_SIZE = 100;
@@ -28,7 +28,7 @@ function trackPlayLabel(track: Track, isCurrent: boolean, status: PlaybackStatus
   return `继续播放《${track.title}》`;
 }
 
-export function TrackList({
+export const TrackList = memo(function TrackList({
   tracks,
   currentTrackId,
   playbackStatus,
@@ -38,7 +38,6 @@ export function TrackList({
 }: TrackListProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  useEffect(() => setVisibleCount(PAGE_SIZE), [tracks]);
 
   const visibleTracks = tracks.slice(0, visibleCount);
   const remaining = tracks.length - visibleTracks.length;
@@ -112,5 +111,4 @@ export function TrackList({
       ) : null}
     </div>
   );
-}
-
+});

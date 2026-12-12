@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#eb4921"/><stop offset=".55" stop-color="#ff8a46"/><stop offset="1" stop-color="#ffda86"/>
+    </linearGradient>
+    <filter id="ridge" x="-10%" width="120%">
+      <feTurbulence baseFrequency=".024 .06" numOctaves="5" result="stone"/>
+      <feDisplacementMap in="SourceGraphic" in2="stone" scale="23"/>
+    </filter>
+    <filter id="paper">
+      <feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="gull" d="M0 0q8 0 11 5Q15 1 24 3q-9 1-13 5Q6 2 0 0"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v600H0z"/>
+  <circle cx="366" cy="234" r="132" fill="#ffe9ad"/>
+  <g fill="#222726">
+    <use href="#gull" transform="translate(108 187) rotate(-16)"/>
+    <use href="#gull" transform="translate(152 156) rotate(8) scale(1.35)"/>
+    <use href="#gull" transform="translate(196 191) scale(.7)"/>
+    <use href="#gull" transform="translate(203 140) scale(.65)"/>
+  </g>
+  <g filter="url(#ridge)">
+    <path fill="#df6639" d="M-30 264l69-27 47 21 45-17 89 42 46-24 27 3 36-20 51 21 59-33 24 3 97-51 74 18v440H-30Z"/>
+    <path fill="#b4452d" d="M-30 210l63 25 46 39 38-3 66 26 26-2 87 42 52-24 83-23 61-34 48-11 90-46v440H-30Z"/>
+    <path fill="#783831" d="M-30 353l126-32 83 28 55-10 82-23 46 5 84-37 31-3 65-39 96-21v420H-30Z"/>
+    <path fill="#452e2b" d="M-30 249l87 21 55 40 55 7 59 34 110 28 46 24 230 56v170H-30Z"/>
+    <path fill="#232727" d="M-30 407l189 27 97-44 49-6 63-34 67-15 73-32 37-3 89-43v380H-30Z"/>
+    <path fill="#121a1c" d="M-30 322l54 5 85 43 31-1 61 30 57 9 47 28 72-17 78-36 34-1 138-46v310H-30Z"/>
+  </g>
+  <g fill="#fff1d0" font-family="Arial,sans-serif">
+    <text x="32" y="512" font-size="84" letter-spacing="-5" font-weight="700">Cloud Music</text>
+    <path d="M37 535H563" stroke="#fff1d0" stroke-width="2"/>
+    <text x="37" y="570" font-size="15" letter-spacing="4">PRIVATE COLLECTION</text>
+    <text x="563" text-anchor="end" y="570" font-size="15" letter-spacing="2">33 ⅓ RPM</text>
+    <g fill="none" stroke="#fff1d0" stroke-width="3"><ellipse cx="52" cy="42" rx="21" ry="13"/><ellipse cx="71" cy="42" rx="21" ry="13"/></g>
+    <text x="563" text-anchor="end" y="49" font-size="17" letter-spacing="3">STEREO</text>
+  </g>
+  <path filter="url(#paper)" opacity=".3" d="M0 0h600v600H0z" style="mix-blend-mode:overlay"/>
+</svg>

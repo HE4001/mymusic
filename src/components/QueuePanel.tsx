@@ -1,5 +1,5 @@
 import { Icon } from './Icon';
-import { useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import type { PlaybackStatus, Track } from '../types';
 import { formatTime } from './TrackList';
 
@@ -15,7 +15,7 @@ interface QueuePanelProps {
   onToggleFavorite: (id: string) => void;
 }
 
-export function QueuePanel({
+export const QueuePanel = memo(function QueuePanel({
   open,
   queue,
   tracks,
@@ -28,10 +28,10 @@ export function QueuePanel({
 }: QueuePanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const tracksById = useMemo(() => new Map(tracks.map((track) => [track.id, track])), [tracks]);
-  const queueTracks = queue.flatMap((id) => {
+  const queueTracks = open ? queue.flatMap((id) => {
     const track = tracksById.get(id);
     return track ? [track] : [];
-  });
+  }) : [];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -107,5 +107,4 @@ export function QueuePanel({
       </section>
     </dialog>
   );
-}
-
+});

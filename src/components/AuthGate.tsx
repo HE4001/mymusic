@@ -1,3 +1,5 @@
+import { Brand, RecordSleeve } from './Brand';
+import { Icon } from './Icon';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
 class SessionRequestError extends Error {
@@ -66,6 +68,7 @@ function sessionErrorMessage(error: unknown, fallback: string) {
 export function AuthGate({ children }: { children: ReactNode }) {
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -162,6 +165,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
     submitting.current = true;
     const id = ++operation.current;
     const current = () => mounted.current && id === operation.current;
+    setVisible(false);
     setBusy(true); setError('');
     try {
       const value = await session('POST', password);
@@ -208,20 +212,43 @@ export function AuthGate({ children }: { children: ReactNode }) {
   };
   if (checking) return <main className="login-screen"><p role="status">正在进入…</p></main>;
   if (authenticated) return <>
-    <div className="session-actions">
-      {error ? <span role="alert">{error}</span> : null}
-      {retryable ? <button type="button" onClick={() => retryCheck.current()} disabled={busy}>重试</button> : null}
-      <button type="button" onClick={() => void logout()} disabled={busy}>退出</button>
-    </div>
+    <header className="masthead">
+      <Brand />
+      <button className="logout" onClick={() => void logout()} disabled={busy}>
+        <Icon name="logout" />退出
+      </button>
+    </header>
+    {error && <div className="session-error" role="alert">
+      {error}
+      {retryable && <button onClick={() => retryCheck.current()} disabled={busy}>重试</button>}
+    </div>}
     {children}
   </>;
-  return <main className="login-screen">
-    <form className="login-form" onSubmit={event => void login(event)}>
-      <p className="eyebrow">私人音乐收藏</p><h1>欢迎回来</h1>
-      <label htmlFor="site-password">访问密码</label>
-      <input id="site-password" name="password" type="password" autoComplete="current-password" autoCapitalize="none" spellCheck={false} required maxLength={1024} value={password} onChange={event => setPassword(event.target.value)} aria-describedby="login-error" />
-      <p id="login-error" role="alert">{error}</p>
-      <button type="submit" disabled={busy}>{busy ? '正在验证…' : '进入音乐库'}</button>
-    </form>
-  </main>;
+
+  return (
+    <main className="login-screen">
+      <header className="masthead"><Brand /></header>
+      <div className="login-layout">
+        <RecordSleeve />
+        <form className="login-form" onSubmit={event => void login(event)}>
+          <h1>欢迎回来</h1>
+          <p>输入访问密码，收听你的私人音乐收藏。</p>
+          <label htmlFor="site-password">访问密码</label>
+          <div className="password-field">
+            <Icon name="lock" />
+            <input id="site-password" name="password" type={visible ? 'text' : 'password'}
+              placeholder="请输入访问密码" autoComplete="current-password" autoCapitalize="none"
+              spellCheck={false} required maxLength={1024} value={password}
+              onChange={event => setPassword(event.target.value)} aria-describedby="login-error" />
+            <button type="button" className="icon-button" aria-label={visible ? '隐藏密码' : '显示密码'}
+              onClick={() => setVisible(!visible)}><Icon name={visible ? 'hidden' : 'eye'} /></button>
+          </div>
+          <div id="login-error" role="alert">{error}</div>
+          <button className="primary" type="submit" disabled={busy}>
+            {busy ? '正在验证…' : '进入音乐库'}<Icon name="arrow" />
+          </button>
+        </form>
+      </div>
+    </main>
+  );
 }

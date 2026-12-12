@@ -40,6 +40,7 @@ export interface PlayerController {
   canSeek: boolean;
   error: string | null;
   notice: string | null;
+  startQueue: (tracks: Track[]) => void;
   selectTrack: (track: Track, queue: Track[]) => void;
   playQueued: (id: string) => void;
   toggle: () => void;
