@@ -10,11 +10,12 @@
     "dev": "vite --host 127.0.0.1",
     "check": "tsc -p tsconfig.json && tsc -p tsconfig.server.json",
     "validate:library": "tsx scripts/validate-library.ts",
-    "build": "npm run validate:library && vite build && wrangler pages functions build functions --outdir .build/functions",
+    "build": "vite build && wrangler pages functions build functions --outdir .build/functions",
     "preview:pages": "wrangler pages dev dist",
-    "deploy": "npm run check && npm run build && wrangler pages deploy dist --project-name cloud-music",
+    "deploy": "npm run check && npm run build && wrangler pages deploy dist --project-name mymusic",
     "sync:library": "tsx scripts/sync-library.ts",
-    "build:b2": "npm run sync:library && npm run build"
+    "publish:library": "tsx scripts/publish-library.ts",
+    "prepare:library": "tsx scripts/prepare-library.ts"
   },
   "dependencies": {
     "aws4fetch": "1.0.20",

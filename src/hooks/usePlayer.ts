@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type {
-  PlayTicket,
   PlaybackMode,
   PlaybackStatus,
   PlayerController,
   PlayerOptions,
   Track,
 } from '../types';
-import { ApiError, getPlayTicket } from '../lib/api';
 import {
   clearMediaSession,
   publishMediaSession,
@@ -19,11 +17,10 @@ import {
 } from '../lib/media-session';
 import {
   loadPreferences,
-  prunePreferences,
   savePreferences,
   type PlayerPreferences,
 } from '../lib/preferences';
-import { clampMediaTime, isTicketNearExpiry, mayContinueAsyncPlayback } from '../lib/player';
+import { clampMediaTime, mayContinueAsyncPlayback } from '../lib/player';
 import {
   createQueueSnapshot,
   getSequentialNext,
@@ -82,13 +79,11 @@ function hasReachedMediaEnd(audio: HTMLAudioElement): boolean {
 }
 
 function playbackErrorMessage(error: unknown): string {
-  if (error instanceof ApiError || error instanceof MediaLoadError) return error.message;
   if (error instanceof Error && error.message) return error.message;
   return '播放失败，请重试';
 }
 
 export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerController {
-  const directPlayback = options.directPlayback === true;
   const initialPreferencesRef = useRef<PlayerPreferences | null>(null);
   if (initialPreferencesRef.current === null) {
     initialPreferencesRef.current = loadPreferences();
@@ -122,10 +117,8 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
   const mediaReadyRef = useRef(mediaReady);
   const wantsPlaybackRef = useRef(false);
   const operationIdRef = useRef(0);
-  const requestAbortRef = useRef<AbortController | null>(null);
   const metadataWaitRef = useRef<MetadataWait | null>(null);
   const activeTrackIdRef = useRef<string | null>(null);
-  const ticketRef = useRef<PlayTicket | null>(null);
   const recoveryUsedRef = useRef(false);
   const historyRef = useRef<string[]>([]);
   const shuffleVisitedRef = useRef<Set<string>>(new Set());
@@ -207,8 +200,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
 
   const beginOperation = useCallback((resetRecovery: boolean): number => {
     operationIdRef.current += 1;
-    requestAbortRef.current?.abort();
-    requestAbortRef.current = null;
     metadataWaitRef.current?.cancel(createAbortError());
     metadataWaitRef.current = null;
     if (resetRecovery) recoveryUsedRef.current = false;
@@ -324,11 +315,8 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
       }
 
       const operationId = beginOperation(loadOptions.resetRecovery);
-      const abortController = new AbortController();
-      requestAbortRef.current = abortController;
       wantsPlaybackRef.current = shouldPlay;
       activeTrackIdRef.current = null;
-      ticketRef.current = null;
       setCurrentTrackId(id);
       setCurrentTime(Math.max(0, position));
       setDuration(track.duration);
@@ -342,18 +330,12 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
       persistPreferences();
 
       try {
-        const ticket: PlayTicket = directPlayback
-          ? { trackId: id, url: `/api/stream?id=${encodeURIComponent(id)}`, expiresAt: Date.now() + 60_000 }
-          : await getPlayTicket(id, abortController.signal);
-        if (operationId !== operationIdRef.current || abortController.signal.aborted) return;
-
-        ticketRef.current = ticket;
         activeTrackIdRef.current = id;
         audio.preload = 'metadata';
-        audio.src = ticket.url;
+        audio.src = `/api/stream?id=${encodeURIComponent(id)}`;
         audio.load();
         // Invoke play before any await so Safari retains the user's tap gesture.
-        const startedPlay = directPlayback && shouldPlay ? safePlay(audio, operationId, id) : null;
+        const startedPlay = shouldPlay ? safePlay(audio, operationId, id) : null;
         await waitForMetadata(audio, operationId);
         if (operationId !== operationIdRef.current) return;
 
@@ -383,12 +365,8 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
         }
       } catch (loadError) {
         if (operationId !== operationIdRef.current || isNamedError(loadError, 'AbortError')) return;
-        if (directPlayback) window.dispatchEvent(new Event('session-check'));
-        if (
-          ticketRef.current !== null &&
-          (directPlayback || isTicketNearExpiry(ticketRef.current)) &&
-          !recoveryUsedRef.current
-        ) {
+        window.dispatchEvent(new Event('session-check'));
+        if (!recoveryUsedRef.current) {
           recoveryUsedRef.current = true;
           await loadTrackRef.current(
             id,
@@ -399,12 +377,9 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
           return;
         }
         setFailure(playbackErrorMessage(loadError));
-      } finally {
-        if (requestAbortRef.current === abortController) requestAbortRef.current = null;
       }
     },
     [
-      directPlayback,
       beginOperation,
       persistPreferences,
       safePlay,
@@ -428,11 +403,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
       ) {
         return;
       }
-      if (
-        ticketRef.current !== null &&
-        (directPlayback || isTicketNearExpiry(ticketRef.current)) &&
-        !recoveryUsedRef.current
-      ) {
+      if (!recoveryUsedRef.current) {
         recoveryUsedRef.current = true;
         const mediaTime = audioRef.current?.currentTime;
         const position =
@@ -446,7 +417,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
       }
       setFailure('音频加载失败，请重试');
     },
-    [directPlayback, setFailure],
+    [setFailure],
   );
   handleMediaFailureRef.current = handleMediaFailure;
 
@@ -538,12 +509,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
       setErrorState(null);
       setNoticeState(null);
       const restart = audio.loop && hasReachedMediaEnd(audio);
-      // The same-origin stream route is stable; only signed media URLs expire.
-      if (!directPlayback && isTicketNearExpiry(ticketRef.current)) {
-        void loadTrackRef.current(currentId, restart ? 0 : currentTimeRef.current, true, {
-          resetRecovery: true,
-        });
-      } else if (restart) {
+      if (restart) {
         restartTrack(audio, currentId);
       } else {
         setStatus('buffering');
@@ -554,7 +520,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     void loadTrackRef.current(currentId, currentTimeRef.current, true, {
       resetRecovery: true,
     });
-  }, [directPlayback, pause, restartTrack, safePlay, setQueue, setStatus]);
+  }, [pause, restartTrack, safePlay, setQueue, setStatus]);
 
   const startTrack = useCallback(
     (track: Track, nextTracks: Track[]) => {
@@ -626,17 +592,11 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
         persistPreferences();
         return;
       }
-      if (!directPlayback && isTicketNearExpiry(ticketRef.current)) {
-        void loadTrackRef.current(currentId, nextTime, wantsPlaybackRef.current, {
-          resetRecovery: true,
-        });
-        return;
-      }
       audio.currentTime = nextTime;
       setCurrentTime(nextTime);
       persistPreferences();
     },
-    [directPlayback, persistPreferences, setCurrentTime],
+    [persistPreferences, setCurrentTime],
   );
 
   const setVolume = useCallback(
@@ -778,8 +738,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
 
     return () => {
       operationIdRef.current += 1;
-      requestAbortRef.current?.abort();
-      requestAbortRef.current = null;
       metadataWaitRef.current?.cancel(createAbortError());
       metadataWaitRef.current = null;
       audio.removeEventListener('loadedmetadata', publishCurrentMedia);
@@ -798,7 +756,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
       audio.load();
       if (audioRef.current === audio) audioRef.current = null;
       activeTrackIdRef.current = null;
-      ticketRef.current = null;
       if (saveTimerRef.current !== null) {
         window.clearTimeout(saveTimerRef.current);
         saveTimerRef.current = null;
@@ -867,21 +824,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     reconciledTrackIdsRef.current = trackIds;
 
     const validIds = new Set(trackIds);
-    const pruned = prunePreferences(
-      {
-        favorites: favoritesRef.current,
-        recentTrackId: currentTrackIdRef.current,
-        position: currentTimeRef.current,
-        mode: modeRef.current,
-        volume: volumeRef.current,
-      },
-      validIds,
-    );
-    if (!sameIds(favoritesRef.current, pruned.favorites)) {
-      favoritesRef.current = pruned.favorites;
-      setFavoritesState(pruned.favorites);
-    }
-
+    // A hidden album can return later. Keep its favorites in local storage.
     const currentId = currentTrackIdRef.current;
     if (currentId && !validIds.has(currentId)) {
       beginOperation(true);
@@ -890,7 +833,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
       audioRef.current?.removeAttribute('src');
       audioRef.current?.load();
       activeTrackIdRef.current = null;
-      ticketRef.current = null;
       setCurrentTrackId(null);
       setCurrentTime(0);
       setDuration(null);

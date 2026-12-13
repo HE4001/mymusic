@@ -1,69 +1,37 @@
 # 云端音乐
 
-使用 React、TypeScript 和 Vite 构建的私人音乐播放器，部署于 Cloudflare Pages。Pages Functions 提供共享密码登录、曲库和音频流，通过 Cloudflare 边缘缓存按需读取私有 Backblaze B2 音频。
+React 与 TypeScript 私人播放器，部署在 Cloudflare Pages 项目 `mymusic`。Pages Functions 通过 D1 读取会话和已发布曲库，通过服务端签名从私有 B2 读取音频。收藏、音量和进度保存在浏览器中。
 
-支持按歌曲、歌手和专辑搜索、专辑筛选、收藏、按筛选结果播放全部、播放队列、顺序/随机/单曲循环、进度恢复和系统媒体控制。收藏与播放偏好保存在当前浏览器，不跨设备同步。网页不提供上传或转码。
+## 开发
 
-## 本地运行
-
-需要 Node.js `>=22.12.0`。
-
-```powershell
-npm ci
-Copy-Item .dev.vars.example .dev.vars
-```
-
-将 `.dev.vars` 中的占位值替换为有效配置，然后执行：
+需要 Node.js 22.12 或更新版本。执行 `npm ci`，从 `.dev.vars.example` 复制一份 `.dev.vars`，填入本地配置。生产密钥不要使用 VITE_ 前缀。真实曲库和待发布文件保存在被 Git 忽略的 `.cache/v2/` 中，应另行备份。
 
 ```powershell
 npm run check
 npm run build
+npx wrangler d1 execute mymusic-v2 --local --file migrations/0001_initial.sql
+npx wrangler d1 execute mymusic-v2 --local --file migrations/0002_hidden_albums.sql
+node --env-file=.dev.vars --import tsx scripts/prepare-library.ts
+npm run publish:library -- --local
 npm run preview:pages
 ```
 
-打开 Wrangler 输出的本地地址。开发前端时，保持 Pages 本地服务运行在 `127.0.0.1:8788`，另开终端执行 `npm run dev`，访问 Vite 输出的地址；`/api` 会转发至 Pages 本地服务。
+本地启动前需将私有清单放在 `.cache/v2/library.json`。普通构建不读取清单、不连接 B2 或 D1。开发前端可在 Pages 本地服务启动后另开终端执行 `npm run dev`。
 
-`build` 校验曲库，生成 `dist/` 并编译 Pages Functions 到 `.build/functions/`，不访问 B2。实际播放需要有效的 B2 配置和网站密码。
+## 维护曲库
 
-## 环境配置
+私有清单结构为 `{schemaVersion: 1, updatedAt, tracks}`。每首歌包含稳定的 id、title、artist、album、duration、mimeType 和 objectKey。改名时保留 ID 并手动更新路径。新增歌曲可运行 `node --env-file=.dev.vars --import tsx scripts/sync-library.ts`，仅追加新曲，原路径缺失时会停止。替换音频后需要复核时长。
 
-| 名称 | 用途 | 生产配置位置 |
-| --- | --- | --- |
-| `B2_ENDPOINT` | 桶对应的 HTTPS S3 endpoint | `wrangler.jsonc` 的 `vars` |
-| `B2_REGION` | 与 endpoint 一致的 region | `wrangler.jsonc` 的 `vars` |
-| `B2_BUCKET` | 私有桶名称 | Pages Secret |
-| `B2_KEY_ID` | Application Key ID | Pages Secret |
-| `B2_APPLICATION_KEY` | Application Key | Pages Secret |
-| `SITE_PASSWORD` | 至少 12 个字符的访问密码 | Pages Secret |
+1. 使用有 listFiles 权限的本地配置运行 prepare-library 脚本，核对 B2 全量路径、文件大小及 ETag。检查生成的 candidate.json 与上个版本的差异。
+2. 按顺序执行 migrations 目录中尚未应用的迁移。hidden_albums 表按专辑全名控制显示，独立于曲库版本。隐藏不删除音频、收藏或曲目，也不限制已知 ID 的直接播放。
+3. 使用已授权的 Wrangler 运行 `npm run publish:library -- --remote <完整候选版本号>`。工具先写入独立版本并回读校验，最后有条件地更新 app_state.active_revision。保存输出的 previous 版本号。回滚时将指针改回已核验完整、且 B2 文件仍可用的旧版本。
+4. 保留上一版清单和对应的 B2 对象。每次代码部署无需重复导入数据。
 
-预览环境使用 `env.preview.vars` 和独立的 Pages Secrets，需替换配置中的占位值。可选 `B2_URL_TTL_SECONDS` 控制播放链接有效期，范围 60–3600 秒，默认 3600 秒。兼容凭据别名 `B2_ACCESS_KEY_ID` 和 `B2_SECRET_ACCESS_KEY`，标准名称优先。
+## 部署和访问控制
 
-本地配置保存在被 Git 忽略的 `.dev.vars`。不要将密码或密钥提交到仓库，也不要使用会进入前端的 `VITE_` 前缀。运行时 B2 密钥只需目标桶的 `readFiles` 权限；自动同步曲库另需 `listFiles`。
+正式主机为 `music.he4001.cc`。生产 D1 绑定名为 DB，预览环境不绑定生产数据库。Pages Secrets 中配置 SITE_PASSWORD、B2_BUCKET、B2_KEY_ID 和 B2_APPLICATION_KEY。兼容 B2_ACCESS_KEY_ID 和 B2_SECRET_ACCESS_KEY 别名。端点与区域在 wrangler.jsonc 配置。运行时仅需目标桶的 readFiles 权限。
 
-登录会话有效期为 7 天，修改密码并重新部署会使旧会话失效。已签发的 B2 链接在到期前仍可使用；登录尝试限流仅在单个 Worker 实例内生效。
-
-## 曲库维护
-
-上传音频到 B2 后，编辑 `server/library.json`，或在配置好环境变量后自动同步：
-
-```powershell
-node --env-file=.dev.vars --import tsx scripts/sync-library.ts
-```
-
-同步支持 mp3、m4a、aac、flac、wav、ogg、opus，保留已有信息，尝试读取音频标签和时长，最后回退到文件名和目录。通过 Range 按需读取文件头尾等元数据位置，每首最多读取 2 MiB，并发最多 3 个请求；标签读取失败时使用回退信息。文件列表读取失败、分页异常或没有支持的音频时，保留旧清单并停止。
-
-歌曲列表和播放队列以“分:秒”显示曲库中的时长，手机列表在歌手信息旁显示。缺少时长时显示 `--:--`；实际播放进度仍以浏览器读取的音频元数据为准。
-
-手工维护时，每首歌曲需包含唯一稳定的 `id`、`title`、`artist`、`album`、`duration`、`mimeType` 和 `objectKey`。`duration` 可为 `null`，有值时必须为正的有限秒数。`objectKey` 使用桶内相对路径，不能使用 URL、反斜杠、空路径段、`.` 或 `..`。对象改名或删除后同步更新清单。
-
-更新后运行 `npm run check` 和 `npm run build`，再重新部署。自动生成的清单不会提交回 Git，需跨部署保留的人工信息应写入仓库。
-
-## 部署
-
-Cloudflare Pages 项目名为 `cloud-music`，构建命令为 `npm run build`，输出目录为 `dist`，API 由根目录 `functions/` 提供。设置上述变量与 Secrets 后部署；手工发布可执行 `npm run deploy`。
-
-如需每次部署前从 B2 同步曲库，将 Pages 构建命令改为 `npm run build:b2`，并为构建环境提供 B2 配置。普通构建只使用已有清单。
-
-`/api/stream` 每次请求先验证登录，再按 8 MiB 分块读取音频。各 Cloudflare 节点独立缓存，最长 30 天，可能提前淘汰。响应头 `X-Audio-Cache` 表示本次请求首个数据块的状态（HIT、MISS 或 BYPASS）。同路径替换音频时，请更新 `server/library.json` 的 `updatedAt` 并重新部署，以切换缓存版本。
-
-iOS 音量使用设备按键；锁屏、后台跨曲和编码兼容性需在目标设备上确认。
+- 使用密码管理器生成高熵访问密码，最低 12 个字符。应用不记录登录次数，也不按尝试次数限流。
+- 会话绝对有效期 7 天。浏览器持有随机令牌，D1 保存摘要。退出成功即撤销当前会话。更换密码后需执行 `UPDATE app_state SET session_epoch=session_epoch+1 WHERE id=1;` 撤销全部旧会话。旧版签名 Cookie 在首次升级后自动失效。
+- GET /api/library 保留 schemaVersion 1。GET 与 HEAD /api/stream 每个请求先验证会话并读取当前版本曲目，再按需访问 8 MiB 边缘缓存。音频缓存按文件路径、ID、大小及 ETag 隔离，有效期 30 天，可能提前淘汰。X-Audio-Cache 只反映响应首块。
+- 登录、检查和退出使用 POST、GET、DELETE /api/session。API 响应禁止持久缓存，D1 故障时拒绝受保护请求。

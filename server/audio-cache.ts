@@ -1,6 +1,6 @@
 import { signTrack, type B2Env } from './b2';
 import { ApiHttpError } from './http';
-import { libraryVersion, type LibraryTrack } from './library';
+import type { AudioSource } from './repository';
 
 // Cache whole, aligned blocks. A seek and a full playback can share the same bytes.
 const BLOCK = 8 * 1024 * 1024;
@@ -9,8 +9,6 @@ const EDGE_TTL = 30 * 24 * 60 * 60;
 interface Block {
   response: Response;
   start: number;
-  size: number;
-  etag: string;
   status: 'HIT' | 'MISS' | 'BYPASS';
 }
 
@@ -29,36 +27,32 @@ function originFailure() {
   return new ApiHttpError(502, 'AUDIO_UNAVAILABLE', '音频暂时无法读取，请稍后重试');
 }
 
-export async function streamAudio(context: EventContext<B2Env, string, unknown>, track: LibraryTrack) {
+export async function streamAudio(context: EventContext<B2Env, string, unknown>, track: AudioSource) {
   const { request, env } = context;
   const { origin: site } = new URL(request.url);
-  const version = JSON.stringify([env.B2_ENDPOINT, env.B2_BUCKET, libraryVersion, track.id, track.objectKey]);
+  const version = JSON.stringify([env.B2_ENDPOINT, env.B2_BUCKET, BLOCK, track.id, track.objectKey, track.byteSize, track.originEtag]);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(version));
   const key = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-  const cache = await caches.open('private-audio-v1').catch(() => null);
 
-  async function getBlock(start: number, previous?: Block): Promise<Block> {
+  async function getBlock(start: number): Promise<Block> {
     const cacheKey = new Request(`${site}/api/_audio/${key}/${start}`);
     const cached = await cache?.match(cacheKey).catch(() => undefined);
     const size = Number(cached?.headers.get('X-Audio-Size'));
     const etag = cached?.headers.get('ETag');
     if (cached?.body && cached.status === 200 && etag && Number.isSafeInteger(size) &&
         size > start && Number(cached.headers.get('Content-Length')) === Math.min(BLOCK, size - start) &&
-        (!previous || (etag === previous.etag && size === previous.size))) {
-      return { response: cached, size, etag, start, status: 'HIT' };
+        etag === track.originEtag && size === track.byteSize) {
+      return { response: cached, start, status: 'HIT' };
     }
     await cached?.body?.cancel();
 
-    const signed = await signTrack(env, track.objectKey);
-    const headers = new Headers({ Range: `bytes=${start}-${start + BLOCK - 1}`, 'Accept-Encoding': 'identity' });
-    if (previous) headers.set('If-Match', previous.etag);
-    const origin = await fetch(signed.url, { headers, redirect: 'manual', cache: 'no-store' })
+    const headers = new Headers({
+      Range: 'bytes=' + start + '-' + Math.min(start + BLOCK - 1, track.byteSize - 1),
+      'If-Match': track.originEtag,
+    });
+    const signed = await signTrack(env, track.objectKey, headers);
+    const origin = await fetch(signed, { redirect: 'manual', cache: 'no-store', signal: request.signal })
       .catch(() => { throw originFailure(); });
-    if (origin.status === 416 && start > 0 && !previous) {
-      // An out-of-bounds probe can omit the length. Resolve it from block zero.
-      await origin.body?.cancel();
-      return getBlock(0);
-    }
     const range = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(origin.headers.get('Content-Range') ?? '');
     const total = Number(range?.[3]);
     const tag = origin.headers.get('ETag');
@@ -66,7 +60,7 @@ export async function streamAudio(context: EventContext<B2Env, string, unknown>,
     if (!origin.body || origin.status !== 206 || !tag || !range || !Number.isSafeInteger(total) ||
         length <= 0 || Number(range[1]) !== start || Number(range[2]) !== start + length - 1 ||
         Number(origin.headers.get('Content-Length')) !== length ||
-        (previous && (previous.etag !== tag || previous.size !== total))) {
+        tag !== track.originEtag || total !== track.byteSize) {
       await origin.body?.cancel();
       throw originFailure();
     }
@@ -83,12 +77,12 @@ export async function streamAudio(context: EventContext<B2Env, string, unknown>,
         console.warn('Audio block cache write failed');
       }));
     }
-    return { response: origin, size: total, etag: tag, start, status: cache ? 'MISS' : 'BYPASS' };
+    return { response: origin, start, status: cache ? 'MISS' : 'BYPASS' };
   }
 
-  let range = parseRange(request.headers.get('Range'));
-  let first = await getBlock(Math.floor((range?.start ?? 0) / BLOCK) * BLOCK);
-  const { size, etag } = first;
+  const size = track.byteSize;
+  const etag = '"' + key + '"';
+  let range = request.method === 'HEAD' ? null : parseRange(request.headers.get('Range'));
   const validator = request.headers.get('If-Range');
   if (validator && validator !== etag) range = null;
   let start = 0;
@@ -109,14 +103,13 @@ export async function streamAudio(context: EventContext<B2Env, string, unknown>,
   });
   if (start > end) {
     headers.set('Content-Range', `bytes */${size}`);
-    context.waitUntil(first.response.body!.cancel());
     return new Response(null, { status: 416, headers });
   }
   const offset = Math.floor(start / BLOCK) * BLOCK;
-  if (first.start !== offset) {
-    context.waitUntil(first.response.body!.cancel());
-    first = await getBlock(offset, first);
-  }
+  headers.set('Content-Length', String(end - start + 1));
+  if (request.method === 'HEAD') return new Response(null, { headers });
+  const cache = await caches.open('private-audio-v2').catch(() => null);
+  const first = await getBlock(offset);
   headers.set('X-Audio-Cache', first.status);
   if (range) headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
 
@@ -133,7 +126,7 @@ export async function streamAudio(context: EventContext<B2Env, string, unknown>,
         await writeSlice(body, stream.writable, from, until);
       }
       if (block.start + BLOCK > end) break;
-      block = await getBlock(block.start + BLOCK, first);
+      block = await getBlock(block.start + BLOCK);
     }
     await stream.writable.close();
   }

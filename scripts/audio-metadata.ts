@@ -6,7 +6,7 @@ import { METADATA_BLOCK_BYTES, RangeTokenizer } from './range-tokenizer';
 
 const clean = (value?: string) => value?.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 300) || undefined;
 
-// Called only after listAudioKeys has validated the endpoint and credentials.
+// Called only after listAudioObjects has validated the endpoint and credentials.
 export async function readAudioTags(keys: string[], env: NodeJS.ProcessEnv) {
   const client = new AwsClient({
     accessKeyId: (env.B2_KEY_ID ?? env.B2_ACCESS_KEY_ID)!,

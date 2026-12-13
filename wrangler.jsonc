@@ -1,13 +1,15 @@
 {
-  "name": "cloud-music",
+  "name": "mymusic",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-09-07",
+  "d1_databases": [{ "binding": "DB", "database_name": "mymusic-v2", "database_id": "266459f7-48f6-410a-b40b-3c28bb9a33a9" }],
   "vars": {
     "B2_ENDPOINT": "https://s3.us-east-005.backblazeb2.com",
     "B2_REGION": "us-east-005"
   },
   "env": {
     "preview": {
+      "d1_databases": [],
       "vars": {
         "B2_ENDPOINT": "https://s3.PREVIEW-REGION.backblazeb2.com",
         "B2_REGION": "PREVIEW-REGION"

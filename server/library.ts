@@ -1,5 +1,4 @@
 import type { Library, Track } from '../src/types';
-import librarySource from './library.json';
 
 const MAX_TRACK_ID_LENGTH = 128;
 const MAX_TEXT_LENGTH = 300;
@@ -184,31 +183,4 @@ export function validateLibrary(value: unknown): ServerLibrary {
     updatedAt: readUpdatedAt(value.updatedAt),
     tracks,
   };
-}
-
-export function toPublicLibrary(library: ServerLibrary): Library {
-  return {
-    schemaVersion: 1,
-    updatedAt: library.updatedAt,
-    tracks: library.tracks.map(({ id, title, artist, album, duration, mimeType }) => ({
-      id,
-      title,
-      artist,
-      album,
-      duration,
-      mimeType,
-    })),
-  };
-}
-
-const library = validateLibrary(librarySource as unknown);
-export const libraryVersion = library.updatedAt;
-const tracksById = new Map(library.tracks.map((track) => [track.id, track]));
-
-export function getLibrary(): Library {
-  return toPublicLibrary(library);
-}
-
-export function findTrack(id: string): LibraryTrack | undefined {
-  return tracksById.get(id);
 }

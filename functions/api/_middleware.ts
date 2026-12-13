@@ -1,8 +1,8 @@
 import { B2ConfigurationError } from '../../server/b2';
 import { ApiHttpError, errorResponse } from '../../server/http';
-import { hasSession, type AuthEnv } from '../../server/auth';
+import { type AuthEnv } from '../../server/auth';
 
-const API_PATHS = new Set(['/api/library', '/api/play-url', '/api/stream', '/api/session']);
+const API_PATHS = new Set(['/api/library', '/api/stream', '/api/session']);
 
 function responseForError(error: unknown): Response {
   if (error instanceof ApiHttpError) {
@@ -15,26 +15,22 @@ function responseForError(error: unknown): Response {
 }
 
 export const onRequest: PagesFunction<AuthEnv> = async (context) => {
-  const pathname = new URL(context.request.url).pathname;
-  if (!API_PATHS.has(pathname)) {
-    return errorResponse(404, 'API_NOT_FOUND', '接口不存在');
-  }
-
+  const url = new URL(context.request.url);
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  let response: Response;
   try {
-    if (pathname !== '/api/session' && !(await hasSession(context.request, context.env))) {
-      return errorResponse(401, 'LOGIN_REQUIRED', '请输入访问密码');
+    if ((!local && url.origin !== 'https://music.he4001.cc') || !API_PATHS.has(url.pathname)) {
+      throw new ApiHttpError(404, 'API_NOT_FOUND', '接口不存在');
     }
-    const response = await context.next();
-    const headers = new Headers(response.headers);
-    if (pathname !== '/api/stream') headers.set('Content-Type', 'application/json; charset=utf-8');
-    headers.set('Cache-Control', 'private, no-store');
-    headers.set('X-Content-Type-Options', 'nosniff');
-    return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
-      headers,
-    });
+    response = await context.next();
   } catch (error) {
-    return responseForError(error);
+    response = responseForError(error);
   }
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  headers.set('X-Request-Id', crypto.randomUUID());
+  const body = context.request.method === 'HEAD' ? null : response.body;
+  return new Response(body, { status: response.status, headers });
 };

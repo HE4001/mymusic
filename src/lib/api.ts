@@ -1,4 +1,4 @@
-import type { Library, PlayTicket, Track } from '../types';
+import type { Library, Track } from '../types';
 
 type ApiErrorPayload = {
   error?: {
@@ -49,18 +49,6 @@ function isLibrary(value: unknown): value is Library {
     typeof value.updatedAt === 'string' &&
     Array.isArray(value.tracks) &&
     value.tracks.every(isTrack)
-  );
-}
-
-function isPlayTicket(value: unknown): value is PlayTicket {
-  return (
-    isRecord(value) &&
-    typeof value.trackId === 'string' &&
-    value.trackId.length > 0 &&
-    typeof value.url === 'string' &&
-    value.url.length > 0 &&
-    typeof value.expiresAt === 'number' &&
-    Number.isFinite(value.expiresAt)
   );
 }
 
@@ -123,17 +111,6 @@ export async function getLibrary(signal?: AbortSignal): Promise<Library> {
   const value = await requestJson('/api/library', signal);
   if (!isLibrary(value)) {
     throw new ApiError('INVALID_LIBRARY', '曲库数据格式无效');
-  }
-  return value;
-}
-
-export async function getPlayTicket(
-  id: string,
-  signal?: AbortSignal,
-): Promise<PlayTicket> {
-  const value = await requestJson(`/api/play-url?id=${encodeURIComponent(id)}`, signal);
-  if (!isPlayTicket(value) || value.trackId !== id) {
-    throw new ApiError('INVALID_PLAY_TICKET', '播放地址格式无效');
   }
   return value;
 }

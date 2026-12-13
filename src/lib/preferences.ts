@@ -87,20 +87,3 @@ export function savePreferences(
     return false;
   }
 }
-
-export function prunePreferences(
-  preferences: PlayerPreferences,
-  validTrackIds: ReadonlySet<string>,
-): PlayerPreferences {
-  const recentTrackId =
-    preferences.recentTrackId && validTrackIds.has(preferences.recentTrackId)
-      ? preferences.recentTrackId
-      : null;
-
-  return {
-    ...preferences,
-    favorites: preferences.favorites.filter((id) => validTrackIds.has(id)),
-    recentTrackId,
-    position: recentTrackId ? preferences.position : 0,
-  };
-}

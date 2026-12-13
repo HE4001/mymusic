@@ -10,4 +10,5 @@ dist/
 .env.*
 *.log
 .DS_Store
+server/library.json
 server/library.json.tmp

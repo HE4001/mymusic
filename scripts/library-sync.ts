@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { AwsClient } from 'aws4fetch';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { validateLibrary, type ServerLibrary } from '../server/library';
@@ -9,7 +9,9 @@ const formats: Record<string, string> = {
 };
 const parser = new XMLParser({ parseTagValue: false, ignoreAttributes: true });
 
-export function parseListing(xml: string): { keys: string[]; next?: string } {
+export interface ObjectMetadata { size: number; etag: string }
+
+export function parseListing(xml: string): { keys: string[]; objects: Map<string, ObjectMetadata>; next?: string } {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml) || XMLValidator.validate(xml) !== true) {
     throw new Error('B2 文件列表格式无效');
   }
@@ -18,19 +20,28 @@ export function parseListing(xml: string): { keys: string[]; next?: string } {
     throw new Error('B2 文件列表缺少必要字段');
   }
   const contents = page.Contents ? (Array.isArray(page.Contents) ? page.Contents : [page.Contents]) : [];
-  const keys = contents.map((entry: { Key?: unknown }) => {
+  const objects = new Map<string, ObjectMetadata>();
+  const keys = contents.map((entry: { Key?: unknown; Size?: string; ETag?: string }) => {
     if (typeof entry.Key !== 'string') throw new Error('B2 文件列表包含无效对象');
-    try { return decodeURIComponent(entry.Key); }
+    const size = Number(entry.Size);
+    const etag = entry.ETag;
+    if (!Number.isSafeInteger(size) || size < 0 || !etag || !/^"[^"\r\n]+"$/.test(etag)) throw new Error('无效的文件元数据');
+    try {
+      const key = decodeURIComponent(entry.Key);
+      if (objects.has(key)) throw new Error();
+      objects.set(key, { size, etag });
+      return key;
+    }
     catch { throw new Error('B2 对象名称编码无效'); }
   });
   const next = page.IsTruncated === 'true' ? page.NextContinuationToken : undefined;
   if (page.IsTruncated === 'true' && (typeof next !== 'string' || !next)) {
     throw new Error('B2 文件列表缺少分页标记');
   }
-  return { keys, next };
+  return { keys, objects, next };
 }
 
-export async function listAudioKeys(env: NodeJS.ProcessEnv): Promise<string[]> {
+export async function listAudioObjects(env: NodeJS.ProcessEnv) {
   const { B2_ENDPOINT: endpoint, B2_REGION: region, B2_BUCKET: bucket,
     B2_KEY_ID = env.B2_ACCESS_KEY_ID, B2_APPLICATION_KEY = env.B2_SECRET_ACCESS_KEY } = env;
   const accessKeyId = B2_KEY_ID, secretAccessKey = B2_APPLICATION_KEY;
@@ -40,7 +51,7 @@ export async function listAudioKeys(env: NodeJS.ProcessEnv): Promise<string[]> {
     throw new Error('曲库同步需要正确的五项 B2 环境配置');
   }
   const client = new AwsClient({ accessKeyId, secretAccessKey, region, service: 's3', retries: 0 });
-  const keys = new Set<string>();
+  const objects = new Map<string, ObjectMetadata>();
   const tokens = new Set<string>();
   let next: string | undefined;
   for (let page = 0; page < 100; page++) {
@@ -56,10 +67,12 @@ export async function listAudioKeys(env: NodeJS.ProcessEnv): Promise<string[]> {
     const listing = parseListing(await response.text());
     for (const key of listing.keys) {
       const ext = key.split('.').at(-1)?.toLowerCase() ?? '';
-      if (formats[ext]) keys.add(key);
+      if (!Object.hasOwn(formats, ext)) continue;
+      if (objects.has(key)) throw new Error('重复对象');
+      objects.set(key, listing.objects.get(key)!);
     }
     next = listing.next;
-    if (!next) return [...keys].sort();
+    if (!next) return objects;
     if (tokens.has(next)) throw new Error('B2 返回重复分页标记，停止同步');
     tokens.add(next);
   }
@@ -116,7 +129,7 @@ export function makeLibrary(keys: string[], previous: ServerLibrary, tags = new 
       const metadata = tags.get(objectKey) ?? {};
       const folders = albumFolders(objectKey);
       return {
-        id: old?.id ?? `b2_${createHash('sha256').update(objectKey).digest('hex').slice(0, 24)}`,
+        id: old?.id ?? 'b2_' + randomUUID(),
         title: old?.title && old.title !== filenameTitle ? old.title : cleanTag(metadata.title) || filenameTitle,
         artist: old?.artist || cleanTag(metadata.artist) || (folders.length > 1 ? cleanTag(folders[0]) : ''),
         album: old?.album || albumNames.get(folders.join('/')) || cleanTag(metadata.album) || cleanTag(folders.at(-1)),

@@ -13,17 +13,10 @@ export interface Library {
   tracks: Track[];
 }
 
-export interface PlayTicket {
-  trackId: string;
-  url: string;
-  expiresAt: number;
-}
-
 export type PlaybackStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'buffering' | 'error';
 export type PlaybackMode = 'sequence' | 'shuffle' | 'repeat-one';
 
 export interface PlayerOptions {
-  directPlayback?: boolean;
   /** Only reconcile saved IDs after the library has actually loaded. */
   libraryLoaded?: boolean;
 }

@@ -96,10 +96,12 @@ function LibraryApp({ logoutButton }: { logoutButton: ReactNode }) {
 
   const tracks = library?.tracks ?? [];
   const player = usePlayer(tracks, {
-    directPlayback: true,
     libraryLoaded: libraryState === 'ready',
   });
-  const favoriteIds = useMemo(() => new Set(player.favorites), [player.favorites]);
+  const favoriteIds = useMemo(() => {
+    const saved = new Set(player.favorites);
+    return new Set(tracks.filter(track => saved.has(track.id)).map(track => track.id));
+  }, [tracks, player.favorites]);
   const albums = useMemo(() => [...new Set(tracks.map(track => track.album).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN')), [tracks]);
   const filteredTracks = useMemo(() => {
     const terms = query.trim().toLowerCase().split(/\s+/);

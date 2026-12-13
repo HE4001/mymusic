@@ -72,6 +72,7 @@ export function AuthGate({ children }: { children: (logoutButton: ReactNode) => 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [retryable, setRetryable] = useState(false);
+  const channel = useRef<BroadcastChannel | null>(null);
   const operation = useRef(0);
   const submitting = useRef(false);
   const authenticatedRef = useRef(false);
@@ -141,6 +142,12 @@ export function AuthGate({ children }: { children: (logoutButton: ReactNode) => 
       if (document.visibilityState === 'visible') check();
     };
 
+    if (typeof BroadcastChannel !== 'undefined') {
+      channel.current = new BroadcastChannel('music-session');
+      channel.current.onmessage = event => {
+        if (event.data === 'logout' && authenticatedRef.current && !submitting.current) expired();
+      };
+    }
     retryCheck.current = check;
     check();
     window.addEventListener('focus', checkWhenVisible);
@@ -149,6 +156,8 @@ export function AuthGate({ children }: { children: (logoutButton: ReactNode) => 
     window.addEventListener('session-expired', expired);
     document.addEventListener('visibilitychange', checkWhenVisible);
     return () => {
+      channel.current?.close();
+      channel.current = null;
       mounted.current = false;
       retryCheck.current = () => undefined;
       window.removeEventListener('focus', checkWhenVisible);
@@ -189,6 +198,7 @@ export function AuthGate({ children }: { children: (logoutButton: ReactNode) => 
     setBusy(true); setError('');
     try {
       await session('DELETE');
+      channel.current?.postMessage('logout');
       if (current()) {
         setAuthenticatedState(false);
         setPassword('');

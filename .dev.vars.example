@@ -1,7 +1,7 @@
 # Copy to .dev.vars for local Pages Functions development and replace every placeholder.
 # Keep .dev.vars local; never commit real credentials or paste them into chat.
 # In deployed Pages environments, store B2_BUCKET, B2_KEY_ID, and
-# B2_APPLICATION_KEY as Secrets. Presigned URLs expose the bucket and key ID;
+# B2_APPLICATION_KEY as Secrets. Only the server signs B2 requests.
 # the application key must never be returned or logged.
 B2_ENDPOINT=https://s3.YOUR-REGION.backblazeb2.com
 B2_REGION=YOUR-REGION
