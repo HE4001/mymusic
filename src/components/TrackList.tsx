@@ -8,9 +8,7 @@ interface TrackListProps {
   tracks: Track[];
   currentTrackId: string | null;
   playbackStatus: PlaybackStatus;
-  favorites: ReadonlySet<string>;
   onSelect: (track: Track, queue: Track[]) => void;
-  onToggleFavorite: (id: string) => void;
 }
 
 export function formatTime(seconds: number | null): string {
@@ -32,9 +30,7 @@ export const TrackList = memo(function TrackList({
   tracks,
   currentTrackId,
   playbackStatus,
-  favorites,
   onSelect,
-  onToggleFavorite,
 }: TrackListProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -50,14 +46,12 @@ export const TrackList = memo(function TrackList({
         <span>歌手</span>
         <span>专辑</span>
         <span className="track-duration">时长</span>
-        <span />
       </div>
       <ol className="track-rows">
         {visibleTracks.map((track, index) => {
           const isCurrent = track.id === currentTrackId;
           const isPlaying = isCurrent && playbackStatus === 'playing';
           const isBusy = isCurrent && (playbackStatus === 'loading' || playbackStatus === 'buffering');
-          const isFavorite = favorites.has(track.id);
           const artist = track.artist || '未知歌手';
           const album = track.album || '未知专辑';
 
@@ -85,15 +79,6 @@ export const TrackList = memo(function TrackList({
               <span className="track-cell track-artist" title={artist}>{artist}</span>
               <span className="track-cell track-album" title={album}>{album}</span>
               <span className="track-cell track-duration">{formatTime(track.duration)}</span>
-              <button
-                type="button"
-                className="favorite-button"
-                aria-label={isFavorite ? `取消收藏《${track.title}》` : `收藏《${track.title}》`}
-                aria-pressed={isFavorite}
-                onClick={() => onToggleFavorite(track.id)}
-              >
-                <Icon name="heart" filled={isFavorite} />
-              </button>
             </li>
           );
         })}

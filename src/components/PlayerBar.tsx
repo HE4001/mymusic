@@ -50,9 +50,7 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
     seek,
     setVolume,
     setMode,
-    toggleFavorite,
     retry,
-    favorites,
   } = controller;
   const [seekPreview, setSeekPreview] = useState<number | null>(null);
   const seekPreviewRef = useRef<number | null>(null);
@@ -106,7 +104,6 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
   const shownDuration = safeDuration ?? shownTrack?.duration ?? null;
   const rangeMax = shownDuration ?? 1;
   const rangeValue = Math.min(Math.max(shownTime, 0), rangeMax);
-  const isFavorite = shownTrack ? favorites.includes(shownTrack.id) : false;
   const message = error || notice;
   const artist = shownTrack?.artist || '未知歌手';
   const metadata = shownTrack?.album ? `${artist} · ${shownTrack.album}` : artist;
@@ -222,13 +219,6 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
         title={MODE_LABEL[mode]} onClick={() => setMode(nextMode(mode))}>
         <Icon name={mode === 'repeat-one' ? 'repeat' : mode} />
         <span>{MODE_LABEL[mode]}</span>
-      </button>
-      <button type="button" className="tool-button"
-        aria-label={isFavorite ? '取消收藏当前歌曲' : '收藏当前歌曲'}
-        aria-pressed={isFavorite} disabled={!shownTrack}
-        onClick={() => shownTrack && toggleFavorite(shownTrack.id)}>
-        <Icon name="heart" filled={isFavorite} />
-        <span>{isFavorite ? '已收藏' : '收藏'}</span>
       </button>
       <button type="button" className="tool-button queue-button" aria-label="打开播放队列"
         onClick={inDialog ? openQueueFromExpanded : onOpenQueue}>

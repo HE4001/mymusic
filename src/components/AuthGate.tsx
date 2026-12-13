@@ -236,7 +236,7 @@ export function AuthGate({ children }: { children: (logoutButton: ReactNode) => 
     <main className="login-screen">
       <form className="login-form" onSubmit={event => void login(event)}>
         <h1>欢迎回来</h1>
-        <p>输入访问密码，收听你的私人音乐收藏。</p>
+        <p>输入访问密码，收听你的私人曲库。</p>
         <div className="password-field" data-error={!!error || undefined}>
           <label htmlFor="site-password">访问密码</label>
           <Icon name="lock" />

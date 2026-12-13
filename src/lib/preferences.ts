@@ -3,7 +3,6 @@ import type { PlaybackMode } from '../types';
 export const PREFERENCES_STORAGE_KEY = 'cloud-music:v1';
 
 export interface PlayerPreferences {
-  favorites: string[];
   recentTrackId: string | null;
   position: number;
   mode: PlaybackMode;
@@ -11,7 +10,6 @@ export interface PlayerPreferences {
 }
 
 export const DEFAULT_PREFERENCES: PlayerPreferences = {
-  favorites: [],
   recentTrackId: null,
   position: 0,
   mode: 'sequence',
@@ -27,15 +25,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isPlaybackMode(value: unknown): value is PlaybackMode {
   return value === 'sequence' || value === 'shuffle' || value === 'repeat-one';
-}
-
-function uniqueIds(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-  return [
-    ...new Set(
-      value.filter((item): item is string => typeof item === 'string' && item.length > 0),
-    ),
-  ];
 }
 
 export function parsePreferences(value: unknown): PlayerPreferences {
@@ -55,7 +44,6 @@ export function parsePreferences(value: unknown): PlayerPreferences {
       : DEFAULT_PREFERENCES.volume;
 
   return {
-    favorites: uniqueIds(value.favorites),
     recentTrackId,
     position,
     mode: isPlaybackMode(value.mode) ? value.mode : DEFAULT_PREFERENCES.mode,

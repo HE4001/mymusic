@@ -1,6 +1,6 @@
 # 云端音乐
 
-React 与 TypeScript 私人播放器，部署在 Cloudflare Pages 项目 `mymusic`。Pages Functions 通过 D1 读取会话和已发布曲库，通过服务端签名从私有 B2 读取音频。收藏、音量和进度保存在浏览器中。
+React 与 TypeScript 私人播放器，部署在 Cloudflare Pages 项目 `mymusic`。Pages Functions 通过 D1 读取会话和已发布曲库，通过服务端签名从私有 B2 读取音频。音量和进度保存在浏览器中。
 
 ## 开发
 
@@ -23,7 +23,7 @@ npm run preview:pages
 私有清单结构为 `{schemaVersion: 1, updatedAt, tracks}`。每首歌包含稳定的 id、title、artist、album、duration、mimeType 和 objectKey。改名时保留 ID 并手动更新路径。新增歌曲可运行 `node --env-file=.dev.vars --import tsx scripts/sync-library.ts`，仅追加新曲，原路径缺失时会停止。替换音频后需要复核时长。
 
 1. 使用有 listFiles 权限的本地配置运行 prepare-library 脚本，核对 B2 全量路径、文件大小及 ETag。检查生成的 candidate.json 与上个版本的差异。
-2. 按顺序执行 migrations 目录中尚未应用的迁移。hidden_albums 表按专辑全名控制显示，独立于曲库版本。隐藏不删除音频、收藏或曲目，也不限制已知 ID 的直接播放。
+2. 按顺序执行 migrations 目录中尚未应用的迁移。hidden_albums 表按专辑全名控制显示，独立于曲库版本。隐藏不删除音频或曲目，也不限制已知 ID 的直接播放。
 3. 使用已授权的 Wrangler 运行 `npm run publish:library -- --remote <完整候选版本号>`。工具先写入独立版本并回读校验，最后有条件地更新 app_state.active_revision。保存输出的 previous 版本号。回滚时将指针改回已核验完整、且 B2 文件仍可用的旧版本。
 4. 保留上一版清单和对应的 B2 对象。每次代码部署无需重复导入数据。
 

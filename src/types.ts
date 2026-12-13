@@ -29,7 +29,6 @@ export interface PlayerController {
   duration: number | null;
   volume: number;
   mode: PlaybackMode;
-  favorites: string[];
   canSeek: boolean;
   error: string | null;
   notice: string | null;
@@ -43,6 +42,5 @@ export interface PlayerController {
   seek: (seconds: number) => void;
   setVolume: (volume: number) => void;
   setMode: (mode: PlaybackMode) => void;
-  toggleFavorite: (id: string) => void;
   retry: () => void;
 }

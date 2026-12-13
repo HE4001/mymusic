@@ -9,10 +9,8 @@ interface QueuePanelProps {
   tracks: Track[];
   currentTrackId: string | null;
   playbackStatus: PlaybackStatus;
-  favorites: ReadonlySet<string>;
   onClose: () => void;
   onPlay: (id: string) => void;
-  onToggleFavorite: (id: string) => void;
 }
 
 export const QueuePanel = memo(function QueuePanel({
@@ -21,10 +19,8 @@ export const QueuePanel = memo(function QueuePanel({
   tracks,
   currentTrackId,
   playbackStatus,
-  favorites,
   onClose,
   onPlay,
-  onToggleFavorite,
 }: QueuePanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const tracksById = useMemo(() => new Map(tracks.map((track) => [track.id, track])), [tracks]);
@@ -67,7 +63,6 @@ export const QueuePanel = memo(function QueuePanel({
             {queueTracks.map((track, index) => {
               const isCurrent = track.id === currentTrackId;
               const isPlaying = isCurrent && ['playing', 'loading', 'buffering'].includes(playbackStatus);
-              const isFavorite = favorites.has(track.id);
               return (
                 <li className="queue-row" data-current={isCurrent || undefined} key={track.id}>
                   <span className="queue-position" aria-hidden="true">{index + 1}</span>
@@ -85,15 +80,6 @@ export const QueuePanel = memo(function QueuePanel({
                     </span>
                   </button>
                   <span className="queue-duration">{formatTime(track.duration)}</span>
-                  <button
-                    type="button"
-                    className="favorite-button"
-                    aria-label={isFavorite ? `取消收藏《${track.title}》` : `收藏《${track.title}》`}
-                    aria-pressed={isFavorite}
-                    onClick={() => onToggleFavorite(track.id)}
-                  >
-                    <Icon name="heart" filled={isFavorite} />
-                  </button>
                 </li>
               );
             })}

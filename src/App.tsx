@@ -10,7 +10,6 @@ import type { Library, Track } from './types';
 import './styles.css';
 
 type LibraryState = 'loading' | 'ready' | 'error';
-type Filter = 'all' | 'favorites';
 
 interface LoadError {
   message: string;
@@ -25,40 +24,6 @@ function describeLibraryError(error: unknown): LoadError {
   };
 }
 
-function FilterButtons({
-  value,
-  favoriteCount,
-  onChange,
-}: {
-  value: Filter;
-  favoriteCount: number;
-  onChange: (filter: Filter) => void;
-}) {
-  return (
-    <nav className="library-filters" aria-label="曲库筛选">
-      <button
-        type="button"
-        className="filter-button"
-        aria-pressed={value === 'all'}
-        onClick={() => onChange('all')}
-      >
-        <Icon name="music" />
-        <span>全部音乐</span>
-      </button>
-      <button
-        type="button"
-        className="filter-button"
-        aria-pressed={value === 'favorites'}
-        onClick={() => onChange('favorites')}
-      >
-        <Icon name="heart" />
-        <span>我的收藏</span>
-        {favoriteCount > 0 ? <span className="filter-count">{favoriteCount}</span> : null}
-      </button>
-    </nav>
-  );
-}
-
 export default function App() {
   return <AuthGate>{logoutButton => <LibraryApp logoutButton={logoutButton} />}</AuthGate>;
 }
@@ -68,7 +33,6 @@ function LibraryApp({ logoutButton }: { logoutButton: ReactNode }) {
   const [libraryState, setLibraryState] = useState<LibraryState>('loading');
   const [loadError, setLoadError] = useState<LoadError | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
-  const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
   const [album, setAlbum] = useState('');
   const [queueOpen, setQueueOpen] = useState(false);
@@ -98,20 +62,15 @@ function LibraryApp({ logoutButton }: { logoutButton: ReactNode }) {
   const player = usePlayer(tracks, {
     libraryLoaded: libraryState === 'ready',
   });
-  const favoriteIds = useMemo(() => {
-    const saved = new Set(player.favorites);
-    return new Set(tracks.filter(track => saved.has(track.id)).map(track => track.id));
-  }, [tracks, player.favorites]);
   const albums = useMemo(() => [...new Set(tracks.map(track => track.album).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN')), [tracks]);
   const filteredTracks = useMemo(() => {
     const terms = query.trim().toLowerCase().split(/\s+/);
     return tracks.filter((track) => {
       if (album && track.album !== album) return false;
-      if (filter === 'favorites' && !favoriteIds.has(track.id)) return false;
       const fields = [track.title, track.artist, track.album].join(' ').toLowerCase();
       return terms.every(term => fields.includes(term));
     });
-  }, [album, favoriteIds, filter, query, tracks]);
+  }, [album, query, tracks]);
 
   const startFiltered = useCallback(() => {
     if (filteredTracks.length) player.startQueue(filteredTracks);
@@ -161,23 +120,24 @@ function LibraryApp({ logoutButton }: { logoutButton: ReactNode }) {
   );
 
   const noResults = tracks.length > 0 && filteredTracks.length === 0;
-  const emptyFavorites = filter === 'favorites' && !favoriteIds.size;
 
   return (
     <div className="app-shell">
       <main className="library-panel" id="main-content">
         <header className="library-toolbar">
-          <FilterButtons value={filter} favoriteCount={favoriteIds.size} onChange={setFilter} />
           <div className="search-group" role="search" aria-label="搜索音乐">
             <label className="search">
               <Icon name="search" />
-              <input type="search" placeholder="搜索歌曲、歌手、专辑" aria-label="搜索歌曲、歌手、专辑"
+              <input type="search" placeholder="搜索音乐" aria-label="搜索歌曲、歌手、专辑"
                 value={query} onChange={event => setQuery(event.target.value)} />
             </label>
             {albums.length > 0 && (
               <div className="album-picker" data-selected={!!album || undefined}>
                 <Icon name="album" />
                 <select className="album-filter" aria-label="筛选专辑" title={album || '全部专辑'}
+                  onPointerDown={event => { event.currentTarget.dataset.pointer = 'true'; }}
+                  onKeyDown={event => { delete event.currentTarget.dataset.pointer; }}
+                  onBlur={event => { delete event.currentTarget.dataset.pointer; }}
                   value={album} onChange={event => setAlbum(event.target.value)}>
                   <option value="">全部专辑</option>
                   {albums.map(name => <option key={name} value={name}>{name}</option>)}
@@ -219,21 +179,18 @@ function LibraryApp({ logoutButton }: { logoutButton: ReactNode }) {
         {libraryState === 'ready' && noResults ? (
           <div className="state-panel" role="status">
             <span className="state-icon"><Icon name="search" /></span>
-            <h3>{emptyFavorites ? '还没有收藏歌曲' : '没有找到匹配歌曲'}</h3>
-            {emptyFavorites ? <p>在歌曲列表中点按爱心即可收藏。</p> :
-              <button className="secondary-action" onClick={() => { setQuery(''); setAlbum(''); }}>清除筛选</button>}
+            <h3>没有找到匹配歌曲</h3>
+            <button className="secondary-action" onClick={() => { setQuery(''); setAlbum(''); }}>清除筛选</button>
           </div>
         ) : null}
 
         {libraryState === 'ready' && filteredTracks.length > 0 ? (
           <TrackList
-            key={JSON.stringify([filter, album, query])}
+            key={JSON.stringify([album, query])}
             tracks={filteredTracks}
             currentTrackId={player.currentTrack?.id ?? null}
             playbackStatus={player.status}
-            favorites={favoriteIds}
             onSelect={selectTrack}
-            onToggleFavorite={player.toggleFavorite}
           />
         ) : null}
       </main>
@@ -245,10 +202,8 @@ function LibraryApp({ logoutButton }: { logoutButton: ReactNode }) {
         tracks={tracks}
         currentTrackId={player.currentTrack?.id ?? null}
         playbackStatus={player.status}
-        favorites={favoriteIds}
         onClose={closeQueue}
         onPlay={player.playQueued}
-        onToggleFavorite={player.toggleFavorite}
       />
     </div>
   );

@@ -99,7 +99,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
   const [duration, setDurationState] = useState<number | null>(null);
   const [volume, setVolumeState] = useState(initialPreferences.volume);
   const [mode, setModeState] = useState<PlaybackMode>(initialPreferences.mode);
-  const [favorites, setFavoritesState] = useState<string[]>(initialPreferences.favorites);
   const [mediaReady, setMediaReadyState] = useState(false);
   const [error, setErrorState] = useState<string | null>(null);
   const [notice, setNoticeState] = useState<string | null>(null);
@@ -113,7 +112,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
   const durationRef = useRef(duration);
   const volumeRef = useRef(volume);
   const modeRef = useRef(mode);
-  const favoritesRef = useRef(favorites);
   const mediaReadyRef = useRef(mediaReady);
   const wantsPlaybackRef = useRef(false);
   const operationIdRef = useRef(0);
@@ -168,7 +166,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
 
   const writePreferences = useCallback(() => {
     savePreferences({
-      favorites: favoritesRef.current,
       recentTrackId: currentTrackIdRef.current,
       position: currentTrackIdRef.current ? Math.max(0, currentTimeRef.current) : 0,
       mode: modeRef.current,
@@ -625,19 +622,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     [persistPreferences],
   );
 
-  const toggleFavorite = useCallback(
-    (id: string) => {
-      if (!tracksRef.current.some((track) => track.id === id)) return;
-      const nextFavorites = favoritesRef.current.includes(id)
-        ? favoritesRef.current.filter((favoriteId) => favoriteId !== id)
-        : [...favoritesRef.current, id];
-      favoritesRef.current = nextFavorites;
-      setFavoritesState(nextFavorites);
-      persistPreferences(true);
-    },
-    [persistPreferences],
-  );
-
   const retry = useCallback(() => {
     const currentId = currentTrackIdRef.current;
     if (!currentId) return;
@@ -824,7 +808,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     reconciledTrackIdsRef.current = trackIds;
 
     const validIds = new Set(trackIds);
-    // A hidden album can return later. Keep its favorites in local storage.
     const currentId = currentTrackIdRef.current;
     if (currentId && !validIds.has(currentId)) {
       beginOperation(true);
@@ -870,7 +853,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     duration,
     volume,
     mode,
-    favorites,
     canSeek: mediaReady && duration !== null && duration > 0,
     error,
     notice,
@@ -884,7 +866,6 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     seek,
     setVolume,
     setMode,
-    toggleFavorite,
     retry,
   };
 }
