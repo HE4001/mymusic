@@ -590,7 +590,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
         return;
       }
       audio.currentTime = nextTime;
-      setCurrentTime(nextTime);
+      setCurrentTime(audio.currentTime);
       persistPreferences();
     },
     [persistPreferences, setCurrentTime],
@@ -712,6 +712,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
     window.addEventListener('pageshow', onVisibilityChange);
     window.addEventListener('pagehide', publishCurrentMedia);
     audio.addEventListener('timeupdate', onTimeUpdate);
+    audio.addEventListener('seeked', onTimeUpdate);
     audio.addEventListener('durationchange', onDurationChange);
     audio.addEventListener('playing', onPlaying);
     audio.addEventListener('waiting', onWaiting);
@@ -728,6 +729,7 @@ export function usePlayer(tracks: Track[], options: PlayerOptions = {}): PlayerC
       window.removeEventListener('pageshow', onVisibilityChange);
       window.removeEventListener('pagehide', publishCurrentMedia);
       audio.removeEventListener('timeupdate', onTimeUpdate);
+      audio.removeEventListener('seeked', onTimeUpdate);
       audio.removeEventListener('durationchange', onDurationChange);
       audio.removeEventListener('playing', onPlaying);
       audio.removeEventListener('waiting', onWaiting);

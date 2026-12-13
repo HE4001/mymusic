@@ -53,11 +53,10 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
     retry,
   } = controller;
   const [seekPreview, setSeekPreview] = useState<number | null>(null);
-  const seekPreviewRef = useRef<number | null>(null);
   const seekInteractionRef = useRef<{
     pointerId: number;
     input: HTMLInputElement;
-    changed: boolean;
+    target: number | null;
   } | null>(null);
   const [expanded, setExpanded] = useState(false);
   const expandedDialog = useRef<HTMLDialogElement>(null);
@@ -65,7 +64,6 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
   const cancelSeek = useCallback(() => {
     const interaction = seekInteractionRef.current;
     seekInteractionRef.current = null;
-    seekPreviewRef.current = null;
     setSeekPreview(null);
     if (interaction?.input.hasPointerCapture?.(interaction.pointerId)) {
       interaction.input.releasePointerCapture?.(interaction.pointerId);
@@ -75,7 +73,7 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
   useEffect(() => {
     cancelSeek();
     return cancelSeek;
-  }, [cancelSeek, currentTrack?.id]);
+  }, [cancelSeek, currentTrack?.id, expanded]);
 
   useEffect(() => {
     const dialog = expandedDialog.current;
@@ -113,27 +111,26 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
     if (!canSeek || safeDuration === null) cancelSeek();
   }, [canSeek, cancelSeek, safeDuration]);
 
-  const previewSeek = (seconds: number, input: HTMLInputElement) => {
+  const changeSeek = (input: HTMLInputElement) => {
+    const seconds = input.valueAsNumber;
+    if (!canSeek || !Number.isFinite(seconds)) return;
     const interaction = seekInteractionRef.current;
-    if (interaction && interaction.input !== input) return;
-    seekPreviewRef.current = seconds;
-    if (interaction) interaction.changed = true;
+    // Mobile range controls can emit input after pointercancel or pointerup.
+    // Without an active drag there will be no later pointerup to commit it.
+    if (!interaction) {
+      seek(seconds);
+      return;
+    }
+    if (interaction.input !== input) return;
+    interaction.target = seconds;
     setSeekPreview(seconds);
   };
 
   const commitSeek = () => {
-    const interaction = seekInteractionRef.current;
-    if (interaction && !interaction.changed) {
-      cancelSeek();
-      return;
-    }
-    const seconds = seekPreviewRef.current;
-    if (seconds === null) {
-      cancelSeek();
-      return;
-    }
+    const seconds = seekInteractionRef.current?.target;
+    if (seconds === undefined) return;
     cancelSeek();
-    if (canSeek) seek(seconds);
+    if (canSeek && seconds !== null) seek(seconds);
   };
 
   const beginPointerSeek = (event: ReactPointerEvent<HTMLInputElement>, initialValue: number) => {
@@ -141,10 +138,9 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
     seekInteractionRef.current = {
       pointerId: event.pointerId,
       input: event.currentTarget,
-      changed: false,
+      target: null,
     };
     // Keep the thumb on the current position until the native range emits its first change.
-    seekPreviewRef.current = initialValue;
     setSeekPreview(initialValue);
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
@@ -153,11 +149,6 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
     const interaction = seekInteractionRef.current;
     if (interaction && interaction.pointerId !== event.pointerId) return;
     commitSeek();
-  };
-
-  const cancelPointerSeek = (event: ReactPointerEvent<HTMLInputElement>) => {
-    const interaction = seekInteractionRef.current;
-    if (!interaction || interaction.pointerId === event.pointerId) cancelSeek();
   };
 
   const openQueueFromExpanded = () => {
@@ -181,11 +172,12 @@ export function PlayerBar({ controller, onOpenQueue, onStart, preview }: PlayerB
         disabled={!canSeek || safeDuration === null}
         aria-valuetext={`${formatTime(shownTime)} / ${formatTime(shownDuration)}`}
         onPointerDown={(event) => beginPointerSeek(event, rangeValue)}
-        onChange={(event) => previewSeek(Number(event.target.value), event.currentTarget)}
+        onChange={(event) => changeSeek(event.currentTarget)}
         onPointerUp={commitPointerSeek}
-        onPointerCancel={cancelPointerSeek}
-        onLostPointerCapture={cancelPointerSeek}
-        onKeyUp={commitSeek}
+        onPointerCancel={commitPointerSeek}
+        onLostPointerCapture={commitPointerSeek}
+        onTouchEnd={commitSeek}
+        onTouchCancel={commitSeek}
         onBlur={commitSeek}
       />
       <span className="time-readout">{formatTime(shownDuration)}</span>

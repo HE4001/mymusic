@@ -149,6 +149,7 @@ strong { font: var(--body-large) }
 .primary-play-button { width: 48px; height: 48px; flex: none }
 .transport-controls .icon { stroke-width: 2 }
 .progress-control { font: var(--body-small); color: var(--on-surface-variant) }
+.progress-range { touch-action: none }
 input[type=range] {
   appearance: none; margin: 0; height: 40px; flex: 1; width: 100%;
   background: linear-gradient(to right, var(--primary) var(--filled), var(--outline-variant) 0) center / 100% 6px no-repeat;
