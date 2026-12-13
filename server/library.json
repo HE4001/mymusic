@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-15T16:16:09.911Z",
+  "updatedAt": "2026-12-13T03:49:10.021Z",
   "tracks": [
     {
       "id": "b2_3f3172a1e424fa0448f8f939",
@@ -9,7 +9,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 99,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/01 - 事情要从1995年说起.flac"
+      "objectKey": "李志/09我爱南京现场 Live/事情要从1995年说起.flac"
     },
     {
       "id": "b2_0e0e2ad9c3e8701b3fc231fe",
@@ -18,7 +18,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 318,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/02 - 黑色信封.flac"
+      "objectKey": "李志/09我爱南京现场 Live/黑色信封.flac"
     },
     {
       "id": "b2_92ae2cb705f862640a54d239",
@@ -27,7 +27,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 203,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/03 - 董卓瑶.flac"
+      "objectKey": "李志/09我爱南京现场 Live/董卓瑶.flac"
     },
     {
       "id": "b2_5c2b66eddb0b62bca4c37f8f",
@@ -36,7 +36,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 234,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/04 - 春末的南方城市.flac"
+      "objectKey": "李志/09我爱南京现场 Live/春末的南方城市.flac"
     },
     {
       "id": "b2_a97397f4c4d3c02f22366957",
@@ -45,7 +45,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 418,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/05 - 来了.flac"
+      "objectKey": "李志/09我爱南京现场 Live/来了.flac"
     },
     {
       "id": "b2_fc9ce0f8748bf8852d04e44a",
@@ -54,7 +54,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 231,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/06 - 广场.flac"
+      "objectKey": "李志/09我爱南京现场 Live/广场.flac"
     },
     {
       "id": "b2_da287a349a013c35bb15d167",
@@ -63,7 +63,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 155,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/07 - 青春.flac"
+      "objectKey": "李志/09我爱南京现场 Live/青春.flac"
     },
     {
       "id": "b2_8b1be82725c25158bbb055d5",
@@ -72,7 +72,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 273,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/08 - 他们.flac"
+      "objectKey": "李志/09我爱南京现场 Live/他们.flac"
     },
     {
       "id": "b2_c0078cf6277364f402c71b3a",
@@ -81,7 +81,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 278,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/09 - 被禁忌的游戏.flac"
+      "objectKey": "李志/09我爱南京现场 Live/被禁忌的游戏.flac"
     },
     {
       "id": "b2_bf936fe0780774ac9d128881",
@@ -90,7 +90,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 243,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/10 - 这个世界会好吗.flac"
+      "objectKey": "李志/09我爱南京现场 Live/这个世界会好吗.flac"
     },
     {
       "id": "b2_8157115faacdb62cf20123cb",
@@ -99,7 +99,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 222,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/11 - 妈妈.flac"
+      "objectKey": "李志/09我爱南京现场 Live/妈妈.flac"
     },
     {
       "id": "b2_f71132396f9e7e8523f0862a",
@@ -108,7 +108,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 114,
       "mimeType": "audio/flac",
-      "objectKey": "李志/09我爱南京现场 Live/12 - 听妈妈讲那过去的事情.flac"
+      "objectKey": "李志/09我爱南京现场 Live/听妈妈讲那过去的事情.flac"
     },
     {
       "id": "b2_87917ffcd8c7a1a0bfc4a9a9",
@@ -117,7 +117,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 183.024,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/09我爱南京现场 Live/13 - 倒影.mp3"
+      "objectKey": "李志/09我爱南京现场 Live/倒影.mp3"
     },
     {
       "id": "b2_9b5459b5be113d0df1128fff",
@@ -126,7 +126,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 284.04,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/09我爱南京现场 Live/14 - 鸵鸟.mp3"
+      "objectKey": "李志/09我爱南京现场 Live/鸵鸟.mp3"
     },
     {
       "id": "b2_fea617a8360a06a43f092f63",
@@ -135,7 +135,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 238.032,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/09我爱南京现场 Live/15 - 天空之城.mp3"
+      "objectKey": "李志/09我爱南京现场 Live/天空之城.mp3"
     },
     {
       "id": "b2_01945419855f3e566d88b747",
@@ -144,7 +144,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 261.024,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/09我爱南京现场 Live/16 - 苍井空.mp3"
+      "objectKey": "李志/09我爱南京现场 Live/苍井空.mp3"
     },
     {
       "id": "b2_ec4071a6781536cab4e5afb4",
@@ -153,7 +153,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 191.04,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/09我爱南京现场 Live/17 - 意味.mp3"
+      "objectKey": "李志/09我爱南京现场 Live/意味.mp3"
     },
     {
       "id": "b2_7f49988be9db95b90c75fb2b",
@@ -162,7 +162,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 304.032,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/09我爱南京现场 Live/18 - 家乡（草他妈版）.mp3"
+      "objectKey": "李志/09我爱南京现场 Live/家乡.mp3"
     },
     {
       "id": "b2_da2a1609c07064e43465d1cd",
@@ -171,7 +171,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 214.032,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/09我爱南京现场 Live/20 - 冬妮娅.mp3"
+      "objectKey": "李志/09我爱南京现场 Live/冬妮娅.mp3"
     },
     {
       "id": "b2_aabbd1db1612b14c07c227db",
@@ -180,7 +180,7 @@
       "album": "2009我爱南京首发现场",
       "duration": 272.04,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/09我爱南京现场 Live/21 - 末尾曲.mp3"
+      "objectKey": "李志/09我爱南京现场 Live/末尾曲.mp3"
     },
     {
       "id": "b2_3c578b971b31e38dd00a5549",
@@ -252,7 +252,7 @@
       "album": "108个关键词",
       "duration": 207.0465306122449,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/108 个关键词 2012 Live/和你在一起合唱.mp3"
+      "objectKey": "李志/108 个关键词 2012 Live/合唱/和你在一起.mp3"
     },
     {
       "id": "b2_7d6cf6248f200f14dd709611",
@@ -342,7 +342,7 @@
       "album": "108个关键词",
       "duration": 265.0383673469388,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/108 个关键词 2012 Live/山阴路独白版.mp3"
+      "objectKey": "李志/108 个关键词 2012 Live/山阴路的独白.mp3"
     },
     {
       "id": "b2_4acca1f3255aa47beb511e63",
@@ -522,7 +522,7 @@
       "album": "2006 这个世界会好吗",
       "duration": 251.90666666666667,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2006 这个世界会好吗/我们不能失去信仰——献给刘艺.wav"
+      "objectKey": "李志/2006 这个世界会好吗/我们不能失去信仰.wav"
     },
     {
       "id": "b2_f1e29b3ac91cb13e08bb1054",
@@ -630,7 +630,7 @@
       "album": "2009 我爱南京",
       "duration": 232.41267573696146,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/01 - 冬妮娅.wav"
+      "objectKey": "李志/2009 我爱南京/冬妮娅.wav"
     },
     {
       "id": "b2_263f1b81e0add7373feeface",
@@ -639,7 +639,7 @@
       "album": "2009 我爱南京",
       "duration": 201.70122448979592,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/01 - 意味.wav"
+      "objectKey": "李志/2009 我爱南京/意味.wav"
     },
     {
       "id": "b2_3885429dbf0fe3c4a460edbb",
@@ -648,7 +648,7 @@
       "album": "2009 我爱南京",
       "duration": 260.2901360544218,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/02 - 苍井空.wav"
+      "objectKey": "李志/2009 我爱南京/苍井空.wav"
     },
     {
       "id": "b2_1584d33aff0ef3566cf2ed60",
@@ -657,7 +657,7 @@
       "album": "2009 我爱南京",
       "duration": 169.6932879818594,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/02 - 听妈妈讲那过去的事情.wav"
+      "objectKey": "李志/2009 我爱南京/听妈妈讲那过去的事情.wav"
     },
     {
       "id": "b2_f675d1288f050257eca624dc",
@@ -666,7 +666,7 @@
       "album": "2009 我爱南京",
       "duration": 352.62065759637187,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/03 - 结婚.wav"
+      "objectKey": "李志/2009 我爱南京/结婚.wav"
     },
     {
       "id": "b2_2c2795e74a1348f7ee3a1786",
@@ -675,7 +675,7 @@
       "album": "2009 我爱南京",
       "duration": 149.33886621315193,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/03 - 美丽的梭罗河.wav"
+      "objectKey": "李志/2009 我爱南京/美丽的梭罗河.wav"
     },
     {
       "id": "b2_9a36e80c4f2c52f045c82296",
@@ -684,7 +684,7 @@
       "album": "2009 我爱南京",
       "duration": 210.99995464852609,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/04 - 米店.wav"
+      "objectKey": "李志/2009 我爱南京/米店.wav"
     },
     {
       "id": "b2_1ea1f03a9b8a9ae515faaad1",
@@ -693,7 +693,7 @@
       "album": "2009 我爱南京",
       "duration": 267.1912925170068,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/04 - 鸵鸟.wav"
+      "objectKey": "李志/2009 我爱南京/鸵鸟.wav"
     },
     {
       "id": "b2_73c75d62d6616e099be92446",
@@ -702,7 +702,7 @@
       "album": "2009 我爱南京",
       "duration": 193.2731746031746,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/05 - 思念观世音.wav"
+      "objectKey": "李志/2009 我爱南京/思念观世音.wav"
     },
     {
       "id": "b2_cb4b71620c23fddf726df72b",
@@ -711,7 +711,7 @@
       "album": "2009 我爱南京",
       "duration": 223.0152380952381,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/05 - 天空之城.wav"
+      "objectKey": "李志/2009 我爱南京/天空之城.wav"
     },
     {
       "id": "b2_fd57790bd1941c5271fde793",
@@ -720,7 +720,7 @@
       "album": "2009 我爱南京",
       "duration": 182.86485260770976,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/06 - 倒影.wav"
+      "objectKey": "李志/2009 我爱南京/倒影.wav"
     },
     {
       "id": "b2_13079ee69f40456e62c2a240",
@@ -729,7 +729,7 @@
       "album": "2009 我爱南京",
       "duration": 171.8012244897959,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/06 - 在那遥远的地方.wav"
+      "objectKey": "李志/2009 我爱南京/在那遥远的地方.wav"
     },
     {
       "id": "b2_94b4278253afa0c1e32c6c88",
@@ -738,7 +738,7 @@
       "album": "2009 我爱南京",
       "duration": 200.8188888888889,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/07 - 爱.wav"
+      "objectKey": "李志/2009 我爱南京/爱.wav"
     },
     {
       "id": "b2_9708bbbda4c8b722b7673da7",
@@ -747,7 +747,7 @@
       "album": "2009 我爱南京",
       "duration": 88.87943310657596,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/07 - 再见.wav"
+      "objectKey": "李志/2009 我爱南京/再见.wav"
     },
     {
       "id": "b2_e8614b6ca6171bc8b1ffd59e",
@@ -756,7 +756,7 @@
       "album": "2009 我爱南京",
       "duration": 343.2930612244898,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/08 - 家乡.wav"
+      "objectKey": "李志/2009 我爱南京/家乡.wav"
     },
     {
       "id": "b2_020ac59e8ac03b77941da561",
@@ -765,7 +765,7 @@
       "album": "2009 我爱南京",
       "duration": 269.4916780045352,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/09 - 1990年的春天.wav"
+      "objectKey": "李志/2009 我爱南京/1990年的春天.wav"
     },
     {
       "id": "b2_10fb00dd3bffb25d32759536",
@@ -774,7 +774,7 @@
       "album": "2009 我爱南京",
       "duration": 196.8,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/爸爸在天上看我（我爱南京未发表歌曲）.wav"
+      "objectKey": "李志/2009 我爱南京/爸爸在天上看我.wav"
     },
     {
       "id": "b2_46cd2ebad689fd66cf87cc3f",
@@ -783,7 +783,7 @@
       "album": "2009 我爱南京",
       "duration": 173.26977324263038,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2009 我爱南京/歌（我爱南京未发表歌曲）.wav"
+      "objectKey": "李志/2009 我爱南京/歌.wav"
     },
     {
       "id": "b2_168a81e28eaff37bf9750f88",
@@ -792,7 +792,7 @@
       "album": "2010 你好，郑州",
       "duration": 274.62666666666667,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/01 - 铅笔.wav"
+      "objectKey": "李志/2010 你好，郑州/铅笔.wav"
     },
     {
       "id": "b2_26a81a1de82377052a2d41d3",
@@ -801,7 +801,7 @@
       "album": "2010 你好，郑州",
       "duration": 296.14666666666665,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/01 - 墙上的向日葵.wav"
+      "objectKey": "李志/2010 你好，郑州/墙上的向日葵.wav"
     },
     {
       "id": "b2_7874e07966c72c9a5a3a0e2c",
@@ -810,7 +810,7 @@
       "album": "2010 你好，郑州",
       "duration": 228.14666666666668,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/03 - 关于郑州的记忆.wav"
+      "objectKey": "李志/2010 你好，郑州/关于郑州的记忆.wav"
     },
     {
       "id": "b2_1ca5823f2dbc01430051d4c9",
@@ -819,7 +819,7 @@
       "album": "2010 你好，郑州",
       "duration": 126.85333333333334,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/04 - 忽然.wav"
+      "objectKey": "李志/2010 你好，郑州/忽然.wav"
     },
     {
       "id": "b2_be393ad443993bdc7f9b4d22",
@@ -828,7 +828,7 @@
       "album": "2010 你好，郑州",
       "duration": 236.29333333333332,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/05 - 秋天的老狼.wav"
+      "objectKey": "李志/2010 你好，郑州/秋天的老狼.wav"
     },
     {
       "id": "b2_4f7ae9baf45612d16aef3222",
@@ -837,7 +837,7 @@
       "album": "2010 你好，郑州",
       "duration": 222.10666666666665,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/06 - 带亲.wav"
+      "objectKey": "李志/2010 你好，郑州/带亲.wav"
     },
     {
       "id": "b2_f3a0c6c278d7fc2e5c2f3ee3",
@@ -846,7 +846,7 @@
       "album": "2010 你好，郑州",
       "duration": 247.46666666666667,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/07 - 她.wav"
+      "objectKey": "李志/2010 你好，郑州/她.wav"
     },
     {
       "id": "b2_b04a19463bccf0dd32c4256c",
@@ -855,7 +855,7 @@
       "album": "2010 你好，郑州",
       "duration": 143.34666666666666,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/08 - 路 (李志、邵夷贝).wav"
+      "objectKey": "李志/2010 你好，郑州/路.wav"
     },
     {
       "id": "b2_2ed29d176d461e6d193890d7",
@@ -864,7 +864,7 @@
       "album": "2010 你好，郑州",
       "duration": 274.81333333333333,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/09 - 夜.wav"
+      "objectKey": "李志/2010 你好，郑州/夜.wav"
     },
     {
       "id": "b2_ac983055e86f4c827e6bafae",
@@ -873,7 +873,7 @@
       "album": "2010 你好，郑州",
       "duration": 276.5733333333333,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2010 你好，郑州/铅笔(吉松浩版).wav"
+      "objectKey": "李志/2010 你好，郑州/版本二/铅笔.wav"
     },
     {
       "id": "b2_47a31edc2da186ddc93531e0",
@@ -882,7 +882,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 192,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/01 - 青春.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/青春.flac"
     },
     {
       "id": "b2_79446093b203f91b7d8d6f27",
@@ -891,7 +891,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 363.0133333333333,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/02 - 离婚.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/离婚.flac"
     },
     {
       "id": "b2_ef6acbbb26fc9a4697989fff",
@@ -900,7 +900,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 256.8666666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/03 - 我们不能失去信仰.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/我们不能失去信仰.flac"
     },
     {
       "id": "b2_22013ece6c2ff1bee0d25d04",
@@ -909,7 +909,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 270.53333333333336,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/04 - 喀纳斯.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/喀纳斯.flac"
     },
     {
       "id": "b2_f32130c5a3fc182d44f41ee4",
@@ -918,7 +918,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 215.10666666666665,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/05 - 天空之城.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/天空之城.flac"
     },
     {
       "id": "b2_8c09530e9aa84c9a201046f9",
@@ -927,7 +927,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 252.88,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/06 - 苍井空.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/苍井空.flac"
     },
     {
       "id": "b2_cf81e1b7b9cce19a3e5e74cc",
@@ -936,7 +936,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 238.28,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/07 - 关于郑州的记忆.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/关于郑州的记忆.flac"
     },
     {
       "id": "b2_da31a2f4a564057ce834e3d2",
@@ -945,7 +945,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 301.36,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/08 - 海的女儿.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/海的女儿.flac"
     },
     {
       "id": "b2_f88d9a68c8fa927b6f46afd1",
@@ -954,7 +954,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 317.06666666666666,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/09 - 她.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/她.flac"
     },
     {
       "id": "b2_caf940f08dcfaad8d7009e4c",
@@ -963,7 +963,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 376.41333333333336,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/10 - 家乡.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD1/家乡.flac"
     },
     {
       "id": "b2_6c00982af9db7c7c957170e0",
@@ -972,7 +972,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 426.44,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/01 - 结婚.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/结婚.flac"
     },
     {
       "id": "b2_46ec993f35663e0639bb1f3c",
@@ -981,7 +981,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 281.6533333333333,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/02 - 红色气球.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/红色气球.flac"
     },
     {
       "id": "b2_1f27af3c3bf2124b3a0e4b3b",
@@ -990,7 +990,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 273.4266666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/03 - 被禁忌的游戏.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/被禁忌的游戏.flac"
     },
     {
       "id": "b2_e02fd8de6b8bdbc297c20869",
@@ -999,7 +999,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 236.14666666666668,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/04 - 寻找.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/寻找.flac"
     },
     {
       "id": "b2_3bc81fc1f8e933c4833f0bb3",
@@ -1008,7 +1008,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 207.52,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/05 - 斜.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/斜.flac"
     },
     {
       "id": "b2_5c3319787439a64f515cd26a",
@@ -1017,7 +1017,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 236.49333333333334,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/06 - 和你在一起.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/和你在一起.flac"
     },
     {
       "id": "b2_b84ba785664b0cbdc3eee4a7",
@@ -1026,7 +1026,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 428.94666666666666,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/07 - 门.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/门.flac"
     },
     {
       "id": "b2_15640681e7e170cfc9cec67e",
@@ -1035,7 +1035,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 287.7866666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/08 - 尽头.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/尽头.flac"
     },
     {
       "id": "b2_7da1536708519a7d73bb29d3",
@@ -1044,7 +1044,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 293.3066666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/09 - 女神.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/女神.flac"
     },
     {
       "id": "b2_628657c1011ffa92d77129c9",
@@ -1053,7 +1053,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 227.32,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/10 - 杭州.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/杭州.flac"
     },
     {
       "id": "b2_af7bc343bce7349cc1fd2b2f",
@@ -1062,7 +1062,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 256.08,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/11 - 翁庆年的六英镑.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/翁庆年的六英镑.flac"
     },
     {
       "id": "b2_03feff2b1c99e32b7c58bcb5",
@@ -1071,7 +1071,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 255.76,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/12 - 秋天的老狼.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/秋天的老狼.flac"
     },
     {
       "id": "b2_df031cf606865dfb1a00178e",
@@ -1080,7 +1080,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 306.73333333333335,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/13 - 1990的春天.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/1990的春天.flac"
     },
     {
       "id": "b2_ec7d01ec86968d04722b41f4",
@@ -1089,7 +1089,7 @@
       "album": "Imagine - 2011跨年演唱会",
       "duration": 64.66666666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/14 - 结尾.flac"
+      "objectKey": "李志/2011 - IMAGINE跨年音乐会/CD2/结尾.flac"
     },
     {
       "id": "b2_db77a2466d39e00905b0d863",
@@ -1098,7 +1098,7 @@
       "album": "2014 1701",
       "duration": 326.5920181405896,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2014 1701/1-01 - 大象.wav"
+      "objectKey": "李志/2014 1701/大象.wav"
     },
     {
       "id": "b2_3463d3b1fea60770004021a4",
@@ -1107,7 +1107,7 @@
       "album": "2014 1701",
       "duration": 317.1840136054422,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2014 1701/1-02 - 鼠说.wav"
+      "objectKey": "李志/2014 1701/鼠说.wav"
     },
     {
       "id": "b2_588d3bf8b19f5a3aa6f8bc22",
@@ -1116,7 +1116,7 @@
       "album": "2014 1701",
       "duration": 295.88267573696146,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2014 1701/1-03 - 定西.wav"
+      "objectKey": "李志/2014 1701/定西.wav"
     },
     {
       "id": "b2_e6a40d4408b7c1a07269c1af",
@@ -1125,7 +1125,7 @@
       "album": "2014 1701",
       "duration": 253.50401360544217,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2014 1701/1-04 - 看见.wav"
+      "objectKey": "李志/2014 1701/看见.wav"
     },
     {
       "id": "b2_06663c29829a19d9dffcbf6c",
@@ -1134,7 +1134,7 @@
       "album": "2014 1701",
       "duration": 236.5418820861678,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2014 1701/1-05 - 不多.wav"
+      "objectKey": "李志/2014 1701/不多.wav"
     },
     {
       "id": "b2_5e9e52c88a583711375b30f4",
@@ -1143,7 +1143,7 @@
       "album": "2014 1701",
       "duration": 406.53868480725623,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2014 1701/1-06 - 热河.wav"
+      "objectKey": "李志/2014 1701/热河.wav"
     },
     {
       "id": "b2_bd785b986fd0a54ba6590a12",
@@ -1152,7 +1152,7 @@
       "album": "2014 1701",
       "duration": 360.0853514739229,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2014 1701/1-07 - 好威武支持有希望.wav"
+      "objectKey": "李志/2014 1701/好威武支持有希望.wav"
     },
     {
       "id": "b2_a2f22e78b74b149f64256561",
@@ -1161,7 +1161,7 @@
       "album": "2014 1701",
       "duration": 245.8453514739229,
       "mimeType": "audio/wav",
-      "objectKey": "李志/2014 1701/1-08 - 方式.wav"
+      "objectKey": "李志/2014 1701/方式.wav"
     },
     {
       "id": "b2_e2ef8d1ccdda668877814d01",
@@ -1170,7 +1170,7 @@
       "album": "F",
       "duration": 226.90666666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/01 - 寻找.flac"
+      "objectKey": "李志/2014 F/寻找.flac"
     },
     {
       "id": "b2_153750d3dc5991f228213ba3",
@@ -1179,7 +1179,7 @@
       "album": "F",
       "duration": 276.2,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/02 - 尽头.flac"
+      "objectKey": "李志/2014 F/尽头.flac"
     },
     {
       "id": "b2_2791839bd887c48b8e705477",
@@ -1188,7 +1188,7 @@
       "album": "F",
       "duration": 388.76,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/03 - 门.flac"
+      "objectKey": "李志/2014 F/门.flac"
     },
     {
       "id": "b2_0ea14d426ddf40dd83bf0f78",
@@ -1197,7 +1197,7 @@
       "album": "F",
       "duration": 309.06666666666666,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/04 - 下雨.flac"
+      "objectKey": "李志/2014 F/下雨.flac"
     },
     {
       "id": "b2_c982b5c8a16252adf1681fbc",
@@ -1206,7 +1206,7 @@
       "album": "F",
       "duration": 279.93333333333334,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/05 - 山阴路的夏天.flac"
+      "objectKey": "李志/2014 F/山阴路的夏天.flac"
     },
     {
       "id": "b2_e0aafc829f42b626e0fe03bb",
@@ -1215,7 +1215,7 @@
       "album": "F",
       "duration": 302.04,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/06 - 女神.flac"
+      "objectKey": "李志/2014 F/女神.flac"
     },
     {
       "id": "b2_185db517399bd6245673abe4",
@@ -1224,7 +1224,7 @@
       "album": "F",
       "duration": 249.64,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/07 - 你的早晨.flac"
+      "objectKey": "李志/2014 F/你的早晨.flac"
     },
     {
       "id": "b2_a71c498b4d68e148bbc458a5",
@@ -1233,7 +1233,7 @@
       "album": "F",
       "duration": 240.2,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/08 - 杭州.flac"
+      "objectKey": "李志/2014 F/杭州.flac"
     },
     {
       "id": "b2_c394ac1d4be67e2f8205e861",
@@ -1242,7 +1242,7 @@
       "album": "F",
       "duration": 162.73333333333332,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2014 F/09 - 日.flac"
+      "objectKey": "李志/2014 F/日.flac"
     },
     {
       "id": "b2_eb01628f484d0a7f12b0aaae",
@@ -1251,7 +1251,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 330.13551020408164,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/1990年的春天2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/1990年的春天.mp3"
     },
     {
       "id": "b2_2a261598a91e7777988864ea",
@@ -1260,7 +1260,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 498.5991836734694,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/被禁忌的游戏2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/被禁忌的游戏.mp3"
     },
     {
       "id": "b2_befc1e5c255fd6f8798a1b42",
@@ -1269,7 +1269,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 277.00244897959186,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/春末的南方城市2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/春末的南方城市.mp3"
     },
     {
       "id": "b2_df2803d848587611fd5f2ab0",
@@ -1278,7 +1278,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 305.03183673469385,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/董卓瑶2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/董卓瑶.mp3"
     },
     {
       "id": "b2_55d3b45e0797cf5b8fe9d6b7",
@@ -1287,7 +1287,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 542.72,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/杭州&我们不能失去信仰2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/杭州&我们不能失去信仰.mp3"
     },
     {
       "id": "b2_92dec87b4696f86994311a3b",
@@ -1296,7 +1296,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 261.7730612244898,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/和你在一起2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/和你在一起.mp3"
     },
     {
       "id": "b2_feb6099bfb306621f25c2ffd",
@@ -1305,7 +1305,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 327.26204081632653,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/黑色信封2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/黑色信封.mp3"
     },
     {
       "id": "b2_8754b2115eb02ecb2540447a",
@@ -1314,7 +1314,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 428.66938775510204,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/来了2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/来了.mp3"
     },
     {
       "id": "b2_fd70231e1d059e9e13d52fb6",
@@ -1323,7 +1323,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 280.0587755102041,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/离婚2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/离婚.mp3"
     },
     {
       "id": "b2_9f382deb401b448be20c1e59",
@@ -1332,7 +1332,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 253.64897959183673,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/妈妈2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/妈妈.mp3"
     },
     {
       "id": "b2_86641eaf837e54013ced9af1",
@@ -1341,7 +1341,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 398.0016326530612,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/门2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/门.mp3"
     },
     {
       "id": "b2_cbe94dee2c79c8f174bb1c07",
@@ -1350,7 +1350,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 547.7877551020408,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/你的早晨&天空之城2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/你的早晨&天空之城.mp3"
     },
     {
       "id": "b2_09bda7f1cc3650d5c1fa4540",
@@ -1359,7 +1359,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 244.24489795918367,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/铅笔2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/铅笔.mp3"
     },
     {
       "id": "b2_2701fda623a15fbe33dd6ae1",
@@ -1368,7 +1368,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 445.83183673469387,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/墙上的向日葵2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/墙上的向日葵.mp3"
     },
     {
       "id": "b2_dd19189f922258cf78b75529",
@@ -1377,7 +1377,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 432.8228571428571,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/秋天的老狼2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/秋天的老狼.mp3"
     },
     {
       "id": "b2_fefe905349b911d1dac7f236",
@@ -1386,7 +1386,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 337.9983673469388,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/山阴路的夏天2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/山阴路的夏天.mp3"
     },
     {
       "id": "b2_efd4bbe94eda6a01f51434a1",
@@ -1395,7 +1395,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 269.9755102040816,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/翁庆年的六英镑2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/翁庆年的六英镑.mp3"
     },
     {
       "id": "b2_f81b6106a28918027a83bb9c",
@@ -1404,7 +1404,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 286.58938775510205,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/下雨2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/下雨.mp3"
     },
     {
       "id": "b2_e27a70f86a5756eac0e4181d",
@@ -1413,7 +1413,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 202.39673469387756,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/斜2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/斜.mp3"
     },
     {
       "id": "b2_e856eb733e1f98ea4dab1c8f",
@@ -1422,7 +1422,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 329.3518367346939,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/意味2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/意味.mp3"
     },
     {
       "id": "b2_17acbb1eca1c124ed22c93cc",
@@ -1431,7 +1431,7 @@
       "album": "勾三搭四2013-李志和你在一起跨年演唱会",
       "duration": 303.7779591836735,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/2014年《勾三搭四》/这个世界会好吗2013版LIVE.mp3"
+      "objectKey": "李志/2014年《勾三搭四》/这个世界会好吗.mp3"
     },
     {
       "id": "b2_36099ea4a3ff1de6621bbed1",
@@ -1521,7 +1521,7 @@
       "album": "北京不插电现场",
       "duration": 404.47546485260773,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/春末的南方城市 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/春末的南方城市.flac"
     },
     {
       "id": "b2_fbeab3aa1e1042f3a1645df0",
@@ -1530,7 +1530,7 @@
       "album": "北京不插电现场",
       "duration": 340.66716553287984,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/大象 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/大象.flac"
     },
     {
       "id": "b2_3968a48495617761f167d22e",
@@ -1539,7 +1539,7 @@
       "album": "北京不插电现场",
       "duration": 473.9329931972789,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/定西 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/定西.flac"
     },
     {
       "id": "b2_3cc48ac3f129bbef162d1319",
@@ -1548,7 +1548,7 @@
       "album": "北京不插电现场",
       "duration": 287.348820861678,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/关于郑州的记忆 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/关于郑州的记忆.flac"
     },
     {
       "id": "b2_fd80a9bcb76ede094fb2c3ff",
@@ -1557,7 +1557,7 @@
       "album": "北京不插电现场",
       "duration": 222.40054421768707,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/杭州 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/杭州.flac"
     },
     {
       "id": "b2_b8598aa32964f9476f6f48d9",
@@ -1566,7 +1566,7 @@
       "album": "北京不插电现场",
       "duration": 280.2078911564626,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/黑色信封 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/黑色信封.flac"
     },
     {
       "id": "b2_ad522e6e4e0760958ba2ccee",
@@ -1575,7 +1575,7 @@
       "album": "北京不插电现场",
       "duration": 420.9601133786848,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/结婚 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/结婚.flac"
     },
     {
       "id": "b2_79e749f7e3bcc8574fb44389",
@@ -1584,7 +1584,7 @@
       "album": "北京不插电现场",
       "duration": 364.684126984127,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/热河 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/热河.flac"
     },
     {
       "id": "b2_862cc7a783b3b5f129949fe0",
@@ -1593,7 +1593,7 @@
       "album": "北京不插电现场",
       "duration": 343.4184126984127,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/山阴路的夏天 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/山阴路的夏天.flac"
     },
     {
       "id": "b2_82cc8060d9bc958e01c3d2cb",
@@ -1602,7 +1602,7 @@
       "album": "北京不插电现场",
       "duration": 485.0639455782313,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/鼠说 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/鼠说.flac"
     },
     {
       "id": "b2_14f0767166d5b7ff11dd2e97",
@@ -1611,7 +1611,7 @@
       "album": "北京不插电现场",
       "duration": 259.0115873015873,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/鸵鸟 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/鸵鸟.flac"
     },
     {
       "id": "b2_192dde513c5050a15f81ae35",
@@ -1620,7 +1620,7 @@
       "album": "北京不插电现场",
       "duration": 273.68086167800453,
       "mimeType": "audio/flac",
-      "objectKey": "李志/2016 北京不插电现场/这个世界会好吗 (2016 unplugged).flac"
+      "objectKey": "李志/2016 北京不插电现场/这个世界会好吗.flac"
     },
     {
       "id": "b2_acb8dc24bb71e685e90bdb02",
@@ -1809,7 +1809,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 425.83467120181405,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/家乡 (相信未来版).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/家乡.flac"
     },
     {
       "id": "b2_e492d2ad6630f0645f78943a",
@@ -1818,7 +1818,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 307.2213378684807,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/你好明天 (相信未来版).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/你好明天.flac"
     },
     {
       "id": "b2_aca13480fa84e03b170528f2",
@@ -1827,7 +1827,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 324.79401360544216,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/哦吼 (相信未来版).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/哦吼.flac"
     },
     {
       "id": "b2_d5c4f175745d9fadb25002f3",
@@ -1836,7 +1836,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 289.0506802721088,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/山阴路的夏天 (相信未来版).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/山阴路的夏天.flac"
     },
     {
       "id": "b2_cd518fcaabce8cb954a7f770",
@@ -1845,7 +1845,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 291.25333333333333,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/天空之城 (相信未来版).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/天空之城.flac"
     },
     {
       "id": "b2_d266bbe94404835e33593e34",
@@ -1854,7 +1854,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 306.44267573696146,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/相信未来序曲 (乐曲).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/相信未来序曲.flac"
     },
     {
       "id": "b2_dfbafd0c3b5ecb9fbf813021",
@@ -1863,7 +1863,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 259.6106802721088,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/寻找 (相信未来版).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/寻找.flac"
     },
     {
       "id": "b2_3bc836f7fcd5c10892e42135",
@@ -1872,7 +1872,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 289.3973469387755,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/一头偶像 (相信未来版).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/一头偶像.flac"
     },
     {
       "id": "b2_0a7c97fe19dda86299ae956b",
@@ -1881,7 +1881,7 @@
       "album": "李志、电声与管弦乐II",
       "duration": 374.39467120181405,
       "mimeType": "audio/flac",
-      "objectKey": "李志/电声与管弦乐 Ⅱ/这个世界会好吗 (相信未来版).flac"
+      "objectKey": "李志/电声与管弦乐 Ⅱ/这个世界会好吗.flac"
     },
     {
       "id": "b2_7b731ee1011df61208b2d32d",
@@ -1890,7 +1890,7 @@
       "album": "动静（2015Live）",
       "duration": 361.13068027210886,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/地方 (2015动静版).flac"
+      "objectKey": "李志/动静 2015 Live/地方.flac"
     },
     {
       "id": "b2_1911e9f36300f9d44c5f5ceb",
@@ -1899,7 +1899,7 @@
       "album": "动静（2015Live）",
       "duration": 265.19034013605443,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/定西 (2015动静版) - 李志.flac"
+      "objectKey": "李志/动静 2015 Live/定西.flac"
     },
     {
       "id": "b2_bd9dc1ac664658daf7c0b715",
@@ -1908,7 +1908,7 @@
       "album": "动静（2015Live）",
       "duration": 665.0986848072563,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/好威武支持有希望&倒影&青春&人民不需要自由 (2015动静版).flac"
+      "objectKey": "李志/动静 2015 Live/好威武支持有希望&倒影&青春&人民不需要自由.flac"
     },
     {
       "id": "b2_ee671136ac4ac0a6ab4413dc",
@@ -1917,7 +1917,7 @@
       "album": "动静（2015Live）",
       "duration": 280.0213378684807,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/和你在一起 (2015动静版) - 李志.flac"
+      "objectKey": "李志/动静 2015 Live/和你在一起.flac"
     },
     {
       "id": "b2_0d56bb9e2f8449d2b4823c96",
@@ -1926,7 +1926,7 @@
       "album": "动静（2015Live）",
       "duration": 266.4960090702948,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/忽然（2015动静版）.flac"
+      "objectKey": "李志/动静 2015 Live/忽然.flac"
     },
     {
       "id": "b2_9d30a82239a59c0e25a4afd8",
@@ -1935,7 +1935,7 @@
       "album": "动静（2015Live）",
       "duration": 206.1280045351474,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/尽头 (2015动静版).flac"
+      "objectKey": "李志/动静 2015 Live/尽头.flac"
     },
     {
       "id": "b2_8810495089d147bf830da181",
@@ -1944,7 +1944,7 @@
       "album": "动静（2015Live）",
       "duration": 265.19034013605443,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/李志 - 定西 (2015动静版).flac"
+      "objectKey": "李志/动静 2015 Live/版本二/定西.flac"
     },
     {
       "id": "b2_d79f7e5cb9fc80c3dcc33a46",
@@ -1953,7 +1953,7 @@
       "album": "动静（2015Live）",
       "duration": 280.0213378684807,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/李志 - 和你在一起 (2015动静版).flac"
+      "objectKey": "李志/动静 2015 Live/版本二/和你在一起.flac"
     },
     {
       "id": "b2_3e3398dbf3b64531d7ff7acf",
@@ -1962,7 +1962,7 @@
       "album": "动静（2015Live）",
       "duration": 405.2426757369615,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/墙上的向日葵 (2015动静版).flac"
+      "objectKey": "李志/动静 2015 Live/墙上的向日葵.flac"
     },
     {
       "id": "b2_bc5e896eabd70ef16ab65ca7",
@@ -1971,7 +1971,7 @@
       "album": "动静（2015Live）",
       "duration": 339.9680045351474,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/你的早晨 (2015动静版).flac"
+      "objectKey": "李志/动静 2015 Live/你的早晨.flac"
     },
     {
       "id": "b2_639095e7dc7fd4b5ff460688",
@@ -1980,7 +1980,7 @@
       "album": "动静（2015Live）",
       "duration": 314.09068027210884,
       "mimeType": "audio/flac",
-      "objectKey": "李志/动静 2015 Live/这个世界会好吗 (2015动静版).flac"
+      "objectKey": "李志/动静 2015 Live/这个世界会好吗.flac"
     },
     {
       "id": "b2_e7b619e05c3591f89e12622e",
@@ -2070,7 +2070,7 @@
       "album": "二零零九年十月十六日事件",
       "duration": 289.3066666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/二零零九年十月十六日事件/二零零九年十月十六日事件/二零零九年十月十六日事件/二零零九年十月十六日事件/二零零九年十月十六日事件/狐貍.flac"
+      "objectKey": "李志/二零零九年十月十六日事件/二零零九年十月十六日事件/二零零九年十月十六日事件/二零零九年十月十六日事件/二零零九年十月十六日事件/狐狸.flac"
     },
     {
       "id": "b2_74c08b2715bbe5e6c1c2a9f1",
@@ -2259,7 +2259,7 @@
       "album": "20140417李志郑州站音频文件",
       "duration": 163.464,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/20140417李志郑州站音频文件/忽然 余赣宁.mp3"
+      "objectKey": "李志/非官方/20140417李志郑州站音频文件/忽然.mp3"
     },
     {
       "id": "b2_2afa1828629c071bde02f545",
@@ -2286,7 +2286,7 @@
       "album": "20140417李志郑州站音频文件",
       "duration": 229.536,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/20140417李志郑州站音频文件/开场关于郑州的记忆.mp3"
+      "objectKey": "李志/非官方/20140417李志郑州站音频文件/关于郑州的记忆.mp3"
     },
     {
       "id": "b2_85e8f60deca277b3922c14ef",
@@ -2322,7 +2322,7 @@
       "album": "20140417李志郑州站音频文件",
       "duration": 467.544,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/20140417李志郑州站音频文件/你离开了南京从此没有人陪我说话，合唱关于郑州的记忆.mp3"
+      "objectKey": "李志/非官方/20140417李志郑州站音频文件/你离开了南京从此没有人陪我说话 & 关于郑州的记忆.mp3"
     },
     {
       "id": "b2_2d079251905c1be4bb0b7d8d",
@@ -2403,7 +2403,7 @@
       "album": "李志的现场",
       "duration": 410.69714285714286,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/梵高先生Live.mp3"
+      "objectKey": "李志/非官方/梵高先生.mp3"
     },
     {
       "id": "b2_43e339adf918c797fe54a141",
@@ -2421,7 +2421,7 @@
       "album": "李志的现场",
       "duration": 341.4465306122449,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/广场.Live.mp3"
+      "objectKey": "李志/非官方/广场.mp3"
     },
     {
       "id": "b2_f47039e9cb1f436ae59fcfaa",
@@ -2430,7 +2430,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 421.04163265306124,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/01 - 墙上的向日葵.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/墙上的向日葵.mp3"
     },
     {
       "id": "b2_a82bcb7be0586ceabd38ec19",
@@ -2439,7 +2439,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 364.5910204081633,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/02 - 铅笔.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/铅笔.mp3"
     },
     {
       "id": "b2_fb9f00f32dec06a34251e2b4",
@@ -2448,7 +2448,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 294.84408163265306,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/03 - 黑色信封.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/黑色信封.mp3"
     },
     {
       "id": "b2_d8bf5da02ea2b6facfa34e66",
@@ -2457,7 +2457,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 310.0473469387755,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/04 - 苍井空.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/苍井空.mp3"
     },
     {
       "id": "b2_64234dd0f3799fb056ae7961",
@@ -2466,7 +2466,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 296.6987755102041,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/05 - 定西.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/定西.mp3"
     },
     {
       "id": "b2_3c9a3fa7bd2d6a6a30ed0216",
@@ -2475,7 +2475,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 317.93632653061223,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/06 - 大象.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/大象.mp3"
     },
     {
       "id": "b2_2fce3b6a3d5055078b8c496a",
@@ -2484,7 +2484,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 336.0391836734694,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/07 - 1990年的春天.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/1990年的春天.mp3"
     },
     {
       "id": "b2_d598c52e11580dbb7afe832a",
@@ -2493,7 +2493,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 323.4742857142857,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/08 - 这个世界会好吗.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/这个世界会好吗.mp3"
     },
     {
       "id": "b2_6b25a4d5507bcf0d2a28cba5",
@@ -2502,7 +2502,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 279.77142857142854,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/09 - 董卓瑶.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/董卓瑶.mp3"
     },
     {
       "id": "b2_70c15e56103e751c3cc9c2b9",
@@ -2511,7 +2511,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 296.0195918367347,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/10 - 妈妈.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/妈妈.mp3"
     },
     {
       "id": "b2_0c127e2274033a9ae444217e",
@@ -2520,7 +2520,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 202.18775510204082,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/11 - 寻找.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/寻找.mp3"
     },
     {
       "id": "b2_9a8dd00c9e6134191a9d83ed",
@@ -2529,7 +2529,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 362.6579591836735,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/12 - 他们.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/他们.mp3"
     },
     {
       "id": "b2_796afb5389fe7f3618abafff",
@@ -2538,7 +2538,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 311.9020408163265,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/13 - 广场.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/广场.mp3"
     },
     {
       "id": "b2_128792bc4848c811ff06e60b",
@@ -2547,7 +2547,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 276.7673469387755,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/14 - 和你在一起.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/和你在一起.mp3"
     },
     {
       "id": "b2_2e3600a68fa6f9a4e455c721",
@@ -2556,7 +2556,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 616.4114285714286,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/15 - 门.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/门.mp3"
     },
     {
       "id": "b2_1185c1d5201f7bed17ccb862",
@@ -2565,7 +2565,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 311.0138775510204,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/16 - 结婚.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/结婚.mp3"
     },
     {
       "id": "b2_9ef55c57afa39322e6496033",
@@ -2574,7 +2574,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 259.5526530612245,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/17 - 春末的南方城市.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/春末的南方城市.mp3"
     },
     {
       "id": "b2_c485c517e7cdb2db80f54fbb",
@@ -2583,7 +2583,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 245.55102040816325,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/18 - 关于郑州的记忆.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/关于郑州的记忆.mp3"
     },
     {
       "id": "b2_eace6c46014cd0611a958959",
@@ -2592,7 +2592,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 481.88081632653063,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/19 - 热河.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/热河.mp3"
     },
     {
       "id": "b2_4a7ab5a197fc933176c3ce2a",
@@ -2601,7 +2601,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 338.9387755102041,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/20 - 下雨.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/下雨.mp3"
     },
     {
       "id": "b2_5b599c98e386fd76a46687bc",
@@ -2610,7 +2610,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 675.8661224489796,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/21 - 杭州&倒影&天空之城.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/杭州&倒影&天空之城.mp3"
     },
     {
       "id": "b2_8a65279fd7571e4519151efc",
@@ -2619,7 +2619,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 332.1208163265306,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/22 - 来了.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/来了.mp3"
     },
     {
       "id": "b2_62df3be7c4d6d64b4cd767ea",
@@ -2628,7 +2628,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 332.5910204081633,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/23 - 山阴路的夏天.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/山阴路的夏天.mp3"
     },
     {
       "id": "b2_1cd6a7532cd272db856fad0c",
@@ -2637,7 +2637,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 242.67755102040817,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/24 - 千年等一回.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/千年等一回.mp3"
     },
     {
       "id": "b2_243eb5f9b98252bcddabdb17",
@@ -2646,7 +2646,7 @@
       "album": "李志20150808杭州酒球会一身酒气",
       "duration": 285.51836734693876,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/25 - 虎口脱险.mp3"
+      "objectKey": "李志/非官方/李志20150808杭州酒球会一身酒气/虎口脱险.mp3"
     },
     {
       "id": "b2_32e64df99fbba5b1ad26f9d4",
@@ -2664,7 +2664,7 @@
       "album": "李志的现场",
       "duration": 374.8048979591837,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/山阴路的夏天Live.mp3"
+      "objectKey": "李志/非官方/山阴路的夏天.mp3"
     },
     {
       "id": "b2_02e7bcad8b597062f7a2ffae",
@@ -2673,7 +2673,7 @@
       "album": "李志的现场翻唱",
       "duration": 40.09795918367347,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/非官方/新年好呀Live.mp3"
+      "objectKey": "李志/非官方/新年好呀.mp3"
     },
     {
       "id": "b2_61362c351792c0385efe95ef",
@@ -2844,7 +2844,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 279.1680045351474,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/爱 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/爱.flac"
     },
     {
       "id": "b2_f5307312eb5864ac10ff46e4",
@@ -2853,7 +2853,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 309.695873015873,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/董卓瑶 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/董卓瑶.flac"
     },
     {
       "id": "b2_830a139c0840a38b407031a1",
@@ -2862,7 +2862,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 360.1066666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/关于郑州的记忆 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/关于郑州的记忆.flac"
     },
     {
       "id": "b2_fd54e49bd0f4e15606032b08",
@@ -2871,7 +2871,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 322.74666666666667,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/卡夫卡 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/卡夫卡.flac"
     },
     {
       "id": "b2_e02518b71dbf23a61fee8287",
@@ -2880,7 +2880,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 233.04533333333333,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/看见 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/看见.flac"
     },
     {
       "id": "b2_7530bff1e1929387d6f93f58",
@@ -2889,7 +2889,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 277.504,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/离婚 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/离婚.flac"
     },
     {
       "id": "b2_5805990b4b82ba1b398c6a16",
@@ -2898,7 +2898,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 477.71733333333333,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/热河 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/热河.flac"
     },
     {
       "id": "b2_ca2795037a4b8ee0b1571263",
@@ -2907,7 +2907,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 502.69142857142856,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/鼠说 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/鼠说.flac"
     },
     {
       "id": "b2_093510ca52bc00d94ab71e42",
@@ -2916,7 +2916,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 250.20596371882087,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/死人 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/死人.flac"
     },
     {
       "id": "b2_e93871e849d8f4f32affa1fa",
@@ -2925,7 +2925,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 237.71733333333333,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/鸵鸟 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/鸵鸟.flac"
     },
     {
       "id": "b2_764c8419a21d690ba5b637a5",
@@ -2934,7 +2934,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 406.02823129251703,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/翁庆年的六英镑 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/翁庆年的六英镑.flac"
     },
     {
       "id": "b2_af29248bd30d8489b9e0fdbe",
@@ -2943,7 +2943,7 @@
       "album": "爵士乐与不插电新编12首",
       "duration": 328.5039909297052,
       "mimeType": "audio/flac",
-      "objectKey": "李志/爵士与不插电新编12首/一个夜晚 (相信未来版).flac"
+      "objectKey": "李志/爵士与不插电新编12首/一个夜晚.flac"
     },
     {
       "id": "b2_455107b38ab545dc329814c0",
@@ -2952,7 +2952,7 @@
       "album": "看见",
       "duration": 307.59183673469386,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/苍井空 2015现场版.mp3"
+      "objectKey": "李志/看见 2015 Live/苍井空.mp3"
     },
     {
       "id": "b2_a8d01fa9ed71eab395ba4846",
@@ -2961,7 +2961,7 @@
       "album": "看见",
       "duration": 247.6930612244898,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/春末的南方城市 2015现场版.mp3"
+      "objectKey": "李志/看见 2015 Live/春末的南方城市.mp3"
     },
     {
       "id": "b2_3b845340a379f6fd677f4366",
@@ -2970,7 +2970,7 @@
       "album": "看见",
       "duration": 278.90938775510205,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/董卓瑶 2015现场版.mp3"
+      "objectKey": "李志/看见 2015 Live/董卓瑶.mp3"
     },
     {
       "id": "b2_e5c8dbfdad0985759c23343d",
@@ -2979,7 +2979,7 @@
       "album": "看见",
       "duration": 166.66122448979593,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/梵高先生 2015伴奏版.mp3"
+      "objectKey": "李志/看见 2015 Live/梵高先生.mp3"
     },
     {
       "id": "b2_6c465cf63aab5f74f596b290",
@@ -2988,7 +2988,7 @@
       "album": "看见",
       "duration": 292.25795918367345,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/黑色信封 2015现场版.mp3"
+      "objectKey": "李志/看见 2015 Live/黑色信封.mp3"
     },
     {
       "id": "b2_d5957664a71e3892d2182208",
@@ -2997,7 +2997,7 @@
       "album": "看见",
       "duration": 140.01632653061225,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/看见 2015现场版.mp3"
+      "objectKey": "李志/看见 2015 Live/看见.mp3"
     },
     {
       "id": "b2_bf0a2dcf7e7caabf644fa646",
@@ -3006,7 +3006,7 @@
       "album": "看见",
       "duration": 289.2016326530612,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/离婚 2015现场版.mp3"
+      "objectKey": "李志/看见 2015 Live/离婚.mp3"
     },
     {
       "id": "b2_533f45ca8be919870069a7ed",
@@ -3015,7 +3015,7 @@
       "album": "看见",
       "duration": 124.68244897959184,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/你离开了南京，从此没有人和我说话 2015现场版.mp3"
+      "objectKey": "李志/看见 2015 Live/你离开了南京，从此没有人和我说话.mp3"
     },
     {
       "id": "b2_0fdcdc8a6776c17d64b66986",
@@ -3024,7 +3024,7 @@
       "album": "看见",
       "duration": 484.545306122449,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/热河 2015现场版.mp3"
+      "objectKey": "李志/看见 2015 Live/热河.mp3"
     },
     {
       "id": "b2_a5561763aaee717dd0254272",
@@ -3033,7 +3033,7 @@
       "album": "看见",
       "duration": 332.8261224489796,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/看见 2015 Live/下雨（看见Live）.mp3"
+      "objectKey": "李志/看见 2015 Live/下雨.mp3"
     },
     {
       "id": "b2_70fd35d968e6c3f6d8e097ca",
@@ -3051,7 +3051,7 @@
       "album": "洗心革面",
       "duration": 161.26666666666668,
       "mimeType": "audio/flac",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/梵高先生 - 玩偶之主录音棚.flac"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/梵高先生.flac"
     },
     {
       "id": "b2_22cf4909a63984f2e3b4dde6",
@@ -3060,7 +3060,7 @@
       "album": "洗心革面",
       "duration": 331.70285714285717,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/被禁忌的游戏（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/被禁忌的游戏.mp3"
     },
     {
       "id": "b2_3d9a4573d2b5e7bdeb9f49f8",
@@ -3069,7 +3069,7 @@
       "album": "洗心革面",
       "duration": 371.2522448979592,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/大象（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/大象.mp3"
     },
     {
       "id": "b2_5bfd726e4deea31794403546",
@@ -3078,7 +3078,7 @@
       "album": "洗心革面",
       "duration": 292.545306122449,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/倒影（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/倒影.mp3"
     },
     {
       "id": "b2_12f15f1d3c90ec23e1f6841d",
@@ -3087,7 +3087,7 @@
       "album": "洗心革面",
       "duration": 289.85469387755103,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/定西（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/定西.mp3"
     },
     {
       "id": "b2_1f6b599f4ff758dac8079766",
@@ -3096,7 +3096,7 @@
       "album": "洗心革面",
       "duration": 517.955918367347,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/董卓瑶&春末的南方城市（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/董卓瑶&春末的南方城市.mp3"
     },
     {
       "id": "b2_b303d9d5d7f5eff383d9e6c2",
@@ -3105,7 +3105,7 @@
       "album": "洗心革面",
       "duration": 263.3142857142857,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/方式（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/方式.mp3"
     },
     {
       "id": "b2_a845b8c2752b0c3086dce1d9",
@@ -3114,7 +3114,7 @@
       "album": "洗心革面",
       "duration": 379.74204081632655,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/关于郑州的回忆（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/关于郑州的回忆.mp3"
     },
     {
       "id": "b2_5f97d4d0eee215332f2c7c8f",
@@ -3123,7 +3123,7 @@
       "album": "洗心革面",
       "duration": 260.70204081632653,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/和你在一起（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/和你在一起.mp3"
     },
     {
       "id": "b2_6a95bdc2739214bafb10dcd1",
@@ -3132,7 +3132,7 @@
       "album": "洗心革面",
       "duration": 275.14775510204083,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/黑色信封（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/黑色信封.mp3"
     },
     {
       "id": "b2_3617fff28cfdfc7406e8c488",
@@ -3141,7 +3141,7 @@
       "album": "洗心革面",
       "duration": 448.6530612244898,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/结婚（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/结婚.mp3"
     },
     {
       "id": "b2_64d973cd49d62bdda72c519e",
@@ -3150,7 +3150,7 @@
       "album": "洗心革面",
       "duration": 512.3918367346939,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/尽头&来了（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/尽头&来了.mp3"
     },
     {
       "id": "b2_604eac929ab36df3340b2c13",
@@ -3159,7 +3159,7 @@
       "album": "洗心革面",
       "duration": 216.89469387755102,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/路（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/路.mp3"
     },
     {
       "id": "b2_b4ed813e749699d7cfd36bdc",
@@ -3168,7 +3168,7 @@
       "album": "洗心革面",
       "duration": 420.3885714285714,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/门（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/门.mp3"
     },
     {
       "id": "b2_3bedf37a2e9de5f90ba69553",
@@ -3177,7 +3177,7 @@
       "album": "洗心革面",
       "duration": 757.4726530612245,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/你好明天&不多&杭州（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/你好明天&不多&杭州.mp3"
     },
     {
       "id": "b2_fdec4add6071e9a224ce0cc4",
@@ -3186,7 +3186,7 @@
       "album": "洗心革面",
       "duration": 185.9395918367347,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/你离开了南京，从此没有人和我说话（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/你离开了南京，从此没有人和我说话.mp3"
     },
     {
       "id": "b2_e93fc1b57c4b0aecadae0425",
@@ -3195,7 +3195,7 @@
       "album": "洗心革面",
       "duration": 327.41877551020406,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/哦吼（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/哦吼.mp3"
     },
     {
       "id": "b2_1c072eb1cb8433b26600866b",
@@ -3204,7 +3204,7 @@
       "album": "洗心革面",
       "duration": 505.10367346938773,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/墙上的向日葵（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/墙上的向日葵.mp3"
     },
     {
       "id": "b2_e414434fc8e9a93cad826d0e",
@@ -3213,7 +3213,7 @@
       "album": "洗心革面",
       "duration": 406.9877551020408,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/山阴路的夏天（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/山阴路的夏天.mp3"
     },
     {
       "id": "b2_b4b41903205df3698911d6f0",
@@ -3222,7 +3222,7 @@
       "album": "洗心革面",
       "duration": 357.5118367346939,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/死人（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/死人.mp3"
     },
     {
       "id": "b2_a0632ab05854233eed07002b",
@@ -3231,7 +3231,7 @@
       "album": "洗心革面",
       "duration": 221.3877551020408,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/天空之城（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/天空之城.mp3"
     },
     {
       "id": "b2_145d8dd7f30831177094718f",
@@ -3240,7 +3240,7 @@
       "album": "洗心革面",
       "duration": 465.7371428571429,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/鸵鸟（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/鸵鸟.mp3"
     },
     {
       "id": "b2_5bd66dba1b4172bd96fb02c7",
@@ -3249,7 +3249,7 @@
       "album": "洗心革面",
       "duration": 815.1771428571428,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/寻找&忽然&热河（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/寻找&忽然&热河.mp3"
     },
     {
       "id": "b2_bd3bde8e56cae2fafc7ea348",
@@ -3258,7 +3258,7 @@
       "album": "洗心革面",
       "duration": 424.93387755102043,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/一个夜晚（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/一个夜晚.mp3"
     },
     {
       "id": "b2_11b73efa0c08bfa02a77e78f",
@@ -3267,7 +3267,7 @@
       "album": "洗心革面",
       "duration": 192.54857142857142,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/洗心革面 - 2019跨年音乐会/这个世界会好吗（洗心革面版）.mp3"
+      "objectKey": "李志/洗心革面 - 2019跨年音乐会/这个世界会好吗.mp3"
     },
     {
       "id": "b2_0068f9b09137f3a0d99fe4df",
@@ -3276,7 +3276,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 61.632,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/01 - Intro.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/Intro.mp3"
     },
     {
       "id": "b2_4024f085caaeea734a44d991",
@@ -3285,7 +3285,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 242.28,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/02 - 杭州.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/杭州.mp3"
     },
     {
       "id": "b2_9eaa947abd291fd7c8d10ca7",
@@ -3294,7 +3294,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 227.184,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/03 - 关于郑州的记忆.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/关于郑州的记忆.mp3"
     },
     {
       "id": "b2_8c5cea1fa9a2533c1b70f770",
@@ -3303,7 +3303,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 512.256,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/04 - 墙上的向日葵.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/墙上的向日葵.mp3"
     },
     {
       "id": "b2_6ae36af07b670d5c49f7817d",
@@ -3312,7 +3312,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 305.976,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/05 - 黑色信封.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/黑色信封.mp3"
     },
     {
       "id": "b2_493de28b47eed44a1c55d60c",
@@ -3321,7 +3321,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 258.192,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/06 - 春末的南方城市.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/春末的南方城市.mp3"
     },
     {
       "id": "b2_1dfa77935c80443941a2fed8",
@@ -3330,7 +3330,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 397.656,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/07 - 被禁忌的游戏.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/被禁忌的游戏.mp3"
     },
     {
       "id": "b2_d712ca3cc610f28eab291ed4",
@@ -3339,7 +3339,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 383.112,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/08 - 铅笔.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/铅笔.mp3"
     },
     {
       "id": "b2_88db42112717cbe9ba180bf4",
@@ -3348,7 +3348,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 302.544,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/09 - 来了.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/来了.mp3"
     },
     {
       "id": "b2_1d424ecb6143a50496927747",
@@ -3357,7 +3357,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 98.016,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/10 - 我们是比较慢热的（Talking）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/我们是比较慢热的.mp3"
     },
     {
       "id": "b2_6c1b73fb242ec5d3f5db0d63",
@@ -3366,7 +3366,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 332.064,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/12 - 苍井空.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/苍井空.mp3"
     },
     {
       "id": "b2_ad73b0a8d3231871057f379c",
@@ -3375,7 +3375,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 282.504,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/13 - 寻找.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/寻找.mp3"
     },
     {
       "id": "b2_0d496b9ea4f0c66e24b62f0c",
@@ -3384,7 +3384,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 154.488,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/14 - 我们试试看，好吧（Talking）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/我们试试看，好吧.mp3"
     },
     {
       "id": "b2_279407222cbc4cc9d405c591",
@@ -3393,7 +3393,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 335.112,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/15 - 1990年的春天.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/1990年的春天.mp3"
     },
     {
       "id": "b2_bd040e909f85378bc629f527",
@@ -3402,7 +3402,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 273.696,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/16 - 你的早晨.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/你的早晨.mp3"
     },
     {
       "id": "b2_52cc0b503a240a88e12364db",
@@ -3411,7 +3411,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 213.696,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/17 - 他们.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/他们.mp3"
     },
     {
       "id": "b2_19bc22b2713fa19ebe6696f4",
@@ -3420,7 +3420,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 281.472,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/18 - 广场.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/广场.mp3"
     },
     {
       "id": "b2_d467b44b168f624c5000a26e",
@@ -3429,7 +3429,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 286.224,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/19 - 这个世界会好吗.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/这个世界会好吗.mp3"
     },
     {
       "id": "b2_684971bd8b1561b60ebf555c",
@@ -3438,7 +3438,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 329.952,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/20 - 妈妈.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/妈妈.mp3"
     },
     {
       "id": "b2_609d25f1717561644931ad44",
@@ -3447,7 +3447,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 212.808,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/21 - 坦白说到现在为止我们没有去年演得好但是我可以再努力嘛（Talking）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/坦白说到现在为止我们没有去年演得好但是我可以再努力嘛.mp3"
     },
     {
       "id": "b2_63d1eab49982ccb93b71e3b5",
@@ -3456,7 +3456,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 337.8,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/22 - 大象.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/大象.mp3"
     },
     {
       "id": "b2_7b0e60cdfc914c9389795d1f",
@@ -3465,7 +3465,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 325.08,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/23 - 鼠说.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/鼠说.mp3"
     },
     {
       "id": "b2_89220d4ac8df7c42015e952a",
@@ -3474,7 +3474,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 382.464,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/24 - 定西.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/定西.mp3"
     },
     {
       "id": "b2_af838d4a1c0b60a7c63c9ac0",
@@ -3483,7 +3483,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 270.312,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/25 - 看见.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/看见.mp3"
     },
     {
       "id": "b2_3c86eee9908fa02f2233e68f",
@@ -3492,7 +3492,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 283.32,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/26 - 不多.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/不多.mp3"
     },
     {
       "id": "b2_1351243fac400518cbcd7209",
@@ -3501,7 +3501,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 289.032,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/27 - 方式.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/方式.mp3"
     },
     {
       "id": "b2_dde819931a307e87642913f8",
@@ -3510,7 +3510,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 514.416,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/28 - 热河.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/热河.mp3"
     },
     {
       "id": "b2_6184648bd4946ebb4c52d31a",
@@ -3519,7 +3519,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 52.488,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/29 - 不知不觉（Talking）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/不知不觉.mp3"
     },
     {
       "id": "b2_eaf72125c29a199a8274da22",
@@ -3528,7 +3528,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 362.904,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/30 - 确定是谁的时候就尖叫一下吧（Talking）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/确定是谁的时候就尖叫一下吧.mp3"
     },
     {
       "id": "b2_d715df7e35c1056fb0407f92",
@@ -3537,7 +3537,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 313.44,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/31 - 傲慢的上校（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/傲慢的上校.mp3"
     },
     {
       "id": "b2_e5f77b08b0a1b68ac445d00c",
@@ -3546,7 +3546,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 237.024,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/32 - Radio In My Head（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/Radio In My Head.mp3"
     },
     {
       "id": "b2_6388ff2ce979ada96983d0f0",
@@ -3555,7 +3555,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 252.456,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/33 - Colorful Days（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/Colorful Days.mp3"
     },
     {
       "id": "b2_d6bf4ce13515b039f71f557f",
@@ -3564,7 +3564,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 183.888,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/34 - 可能一直会跟李志在一块儿混（朴树 Talking）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/可能一直会跟李志在一块儿混.mp3"
     },
     {
       "id": "b2_5f65c19d3c89e1549ff56819",
@@ -3573,7 +3573,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 268.344,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/35 - 白桦林（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/白桦林.mp3"
     },
     {
       "id": "b2_89b3a38201d0827a8df31f90",
@@ -3582,7 +3582,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 349.728,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/36 - 那些花儿（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/那些花儿.mp3"
     },
     {
       "id": "b2_5772ed183c5c1ba006da271e",
@@ -3591,7 +3591,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 289.8,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/37 - 旅途（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/旅途.mp3"
     },
     {
       "id": "b2_e3d80581288d746a2ee93022",
@@ -3600,7 +3600,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 342.144,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/38 - 我去2000年（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/我去2000年.mp3"
     },
     {
       "id": "b2_c4faf2a982863d3a572091b7",
@@ -3609,7 +3609,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 331.44,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/39 - 生如夏花.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/生如夏花.mp3"
     },
     {
       "id": "b2_073e825d7305a25873a2c844",
@@ -3618,7 +3618,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 329.832,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/40 - 平凡之路（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/平凡之路.mp3"
     },
     {
       "id": "b2_155f1964fffddf1a53339437",
@@ -3627,7 +3627,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 413.16,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/41 - 在希望的田野上（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/在希望的田野上.mp3"
     },
     {
       "id": "b2_c19cc323b8e31a22e93c0f2c",
@@ -3636,7 +3636,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 569.976,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/42 - 别，千万别 法语版（朴树）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/别，千万别.mp3"
     },
     {
       "id": "b2_87cb1f325cadf0486ea00193",
@@ -3645,7 +3645,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 354.264,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/43 - 我，现在可以，正儿八经地，正大光明地，搞摇滚乐了（Talking）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/我，现在可以，正儿八经地，正大光明地，搞摇滚乐了.mp3"
     },
     {
       "id": "b2_89bb8f4fbf0d98a173dec702",
@@ -3654,7 +3654,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 254.424,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/44 - 和你在一起.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/和你在一起.mp3"
     },
     {
       "id": "b2_ca1438fca5ae25d502c354ea",
@@ -3663,7 +3663,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 309,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/45 - 离婚.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/离婚.mp3"
     },
     {
       "id": "b2_9ec6fb555b461a69ad82a9bb",
@@ -3672,7 +3672,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 448.824,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/46 - 秋天的老狼.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/秋天的老狼.mp3"
     },
     {
       "id": "b2_735d8e52f4ca4d38d380d90b",
@@ -3681,7 +3681,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 225.84,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/47 - 鸵鸟.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/鸵鸟.mp3"
     },
     {
       "id": "b2_56a475ae83aa9172aeadb2d5",
@@ -3690,7 +3690,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 410.928,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/48 - 天空之城&我们不能失去信仰.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/天空之城&我们不能失去信仰.mp3"
     },
     {
       "id": "b2_f343e24d084fb8a40e3eefa2",
@@ -3699,7 +3699,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 322.896,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/49 - 意味.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/意味.mp3"
     },
     {
       "id": "b2_d2cc175d74a7018eb43447e6",
@@ -3708,7 +3708,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 330.936,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/50 - 山阴路的夏天.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/山阴路的夏天.mp3"
     },
     {
       "id": "b2_03f3f30ddcaa9c17352710a5",
@@ -3717,7 +3717,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 162.456,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/51 - 你离开了南京，从此没有人和我说话.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/你离开了南京，从此没有人和我说话.mp3"
     },
     {
       "id": "b2_55241937aa034035292cd5cc",
@@ -3726,7 +3726,7 @@
       "album": "i/O李志跨年音乐会音频纪录",
       "duration": 562.152,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/52 - 致谢&谢幕（Talking）.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/致谢&谢幕.mp3"
     },
     {
       "id": "b2_adfae7e97eed6342dc62ea1b",
@@ -3735,7 +3735,7 @@
       "album": "i/O",
       "duration": 247.64081632653063,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/01 - 杭州.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/杭州.mp3"
     },
     {
       "id": "b2_4976f2683f5066b0d4dc1801",
@@ -3744,7 +3744,7 @@
       "album": "i/O",
       "duration": 482.2726530612245,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/02 - 墙上的向日葵.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/墙上的向日葵.mp3"
     },
     {
       "id": "b2_174d6355d77680657dd9b40d",
@@ -3753,7 +3753,7 @@
       "album": "i/O",
       "duration": 374.2563265306122,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/03 - 铅笔.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/铅笔.mp3"
     },
     {
       "id": "b2_75a0081a5204755bfa430bb0",
@@ -3762,7 +3762,7 @@
       "album": "i/O",
       "duration": 286.0408163265306,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/04 - 来了.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/来了.mp3"
     },
     {
       "id": "b2_ad3a7f765153c7def1cc15ca",
@@ -3771,7 +3771,7 @@
       "album": "i/O",
       "duration": 720.9273469387755,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/05 - 下雨 & 董卓瑶 & 忽然.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/下雨 & 董卓瑶 & 忽然.mp3"
     },
     {
       "id": "b2_cfec58351ec3c0edf33eb55e",
@@ -3780,7 +3780,7 @@
       "album": "i/O",
       "duration": 265.4563265306123,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/06 - 这个世界会好吗.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/这个世界会好吗.mp3"
     },
     {
       "id": "b2_5c4b98114204dd390cf2f3d8",
@@ -3789,7 +3789,7 @@
       "album": "i/O",
       "duration": 298.44897959183675,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/07 - 妈妈.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/妈妈.mp3"
     },
     {
       "id": "b2_00151d021907316352de6ff2",
@@ -3798,7 +3798,7 @@
       "album": "i/O",
       "duration": 301.60979591836735,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/08 - 定西.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/定西.mp3"
     },
     {
       "id": "b2_6d07e7fb1ffba18f4d613b86",
@@ -3807,7 +3807,7 @@
       "album": "i/O",
       "duration": 261.4595918367347,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/09 - 方式.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/方式.mp3"
     },
     {
       "id": "b2_bea069b2cf63affe7454de1d",
@@ -3816,7 +3816,7 @@
       "album": "i/O",
       "duration": 606.145306122449,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/10 - 鸵鸟 & 天空之城 & 我们不能失去信仰.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/鸵鸟 & 天空之城 & 我们不能失去信仰.mp3"
     },
     {
       "id": "b2_c9e792ac8973d5ee49d90285",
@@ -3825,7 +3825,7 @@
       "album": "i/O",
       "duration": 313.2081632653061,
       "mimeType": "audio/mpeg",
-      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/11 - 山阴路的夏天.mp3"
+      "objectKey": "李志/IO 2014-2015 跨年音乐会/专辑版/山阴路的夏天.mp3"
     }
   ]
 }
